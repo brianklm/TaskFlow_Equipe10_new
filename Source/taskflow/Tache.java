@@ -8,7 +8,7 @@ public class Tache {
     private final String titre;
     private Priorite priorite;
     private LocalDate echeance;
-    private boolean terminee;
+    private Statut statut;                                            // R3 : était boolean terminee
 
     public Tache(int id, String titre, Priorite priorite,
                  LocalDate echeance, boolean terminee) {
@@ -25,7 +25,7 @@ public class Tache {
         this.titre = titre.trim();
         this.priorite = priorite == null ? Priorite.NORMALE : priorite;
         this.echeance = echeance;
-        this.terminee = terminee;
+        this.statut = terminee ? Statut.TERMINEE : Statut.A_FAIRE;    // R3
     }
 
     public int getId() {
@@ -45,7 +45,7 @@ public class Tache {
     }
 
     public boolean isTerminee() {
-        return terminee;
+        return statut == Statut.TERMINEE;                             // R3
     }
 
     public void setPriorite(Priorite priorite) {
@@ -61,11 +61,11 @@ public class Tache {
     }
 
     public void terminer() {
-        this.terminee = true;
+        this.statut = Statut.TERMINEE;                                // R3
     }
 
     public String getStatut() {
-        return terminee ? "Terminée" : "À faire";
+        return statut.toString();                                     // R3 : "À faire" ou "Terminée"
     }
 
     @Override

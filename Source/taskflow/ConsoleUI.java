@@ -15,61 +15,61 @@ public class ConsoleUI {
         this.scanner = new Scanner(System.in);
     }
 
-    public void demarrer() {
+public void demarrer() {
 
-        int choixMenu = -1;
+    int choixMenu = -1;
 
-        while (choixMenu != 0) {
+    while (choixMenu != 0) {
 
-            afficherMenu();
+        afficherMenu();
 
-            System.out.print("Votre choixMenu : ");
+        System.out.print("Votre choix : ");
 
-            String saisie = scanner.nextLine();
+        String saisieMenu = scanner.nextLine();
 
-            try {
-                choixMenu = Integer.parseInt(saisie);
-            } catch (NumberFormatException e) {
+        try {
+            choixMenu = Integer.parseInt(saisieMenu);
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : choix invalide.");
+            continue;
+        }
+
+        switch (choixMenu) {
+
+            case 1:
+                ajouterTache();
+                break;
+
+            case 2:
+                afficherTaches();
+                break;
+
+            case 3:
+                terminerTache();
+                break;
+
+            case 4:
+                modifierPriorite();
+                break;
+
+            case 5:
+                gererEcheance();
+                break;
+
+            case 6:
+                sauvegarder();
+                break;
+
+            case 0:
+                System.out.println("\nFermeture de TaskFlow.");
+                System.out.println("Au revoir !");
+                break;
+
+            default:
                 System.out.println("Erreur : choix invalide.");
-                continue;
-            }
-
-            switch (choixMenu) {
-
-                case 1:
-                    ajouterTache();
-                    break;
-
-                case 2:
-                    afficherTaches();
-                    break;
-
-                case 3:
-                    terminerTache();
-                    break;
-
-                case 4:
-                    modifierPriorite();
-                    break;
-
-                case 5:
-                    gererEcheance();
-                    break;
-
-                case 6:
-                    sauvegarder();
-                    break;
-
-                case 0:
-                    System.out.println("\nFermeture de TaskFlow.");
-                    System.out.println("Au revoir !");
-                    break;
-
-                default:
-                    System.out.println("Erreur : choix invalide.");
-            }
         }
     }
+}
 
     private void afficherMenu() {
 
@@ -141,16 +141,17 @@ public class ConsoleUI {
 
         System.out.print("Votre échéance : ");
 
-        String texteDate = scanner.nextLine();
+       String texteEcheance = scanner.nextLine();
 
-        LocalDate echeance = null;
+       LocalDate dateEcheance = null;
 
-        if (!texteDate.trim().isEmpty()) {
+        if (!texteEcheance.trim().isEmpty()) {
 
             try {
 
-                echeance =
-                        LocalDate.parse(texteDate.trim());
+                dateEcheance =
+
+                        LocalDate.parse(texteEcheance.trim());
 
             } catch (DateTimeParseException e) {
 
@@ -169,7 +170,8 @@ public class ConsoleUI {
         Tache tache = gestionnaire.ajouterTache(
                 titre,
                 priorite,
-                echeance
+                dateEcheance
+
         );
 
         System.out.println(
@@ -296,29 +298,29 @@ public class ConsoleUI {
                 "Nouvelle priorité : "
         );
 
-        String saisie =
+        String saisiePriorite =
                 scanner.nextLine();
 
         try {
 
-            Priorite nouvelle =
-                    Priorite.depuisTexte(saisie);
+            Priorite nouvellePriorite =
+                    Priorite.depuisTexte(saisiePriorite);
 
-            Priorite ancienne =
+            Priorite anciennePriorite =
                     tache.getPriorite();
 
             gestionnaire.modifierPriorite(
                     id,
-                    nouvelle
+                    nouvellePriorite
             );
 
             System.out.println(
                     "La priorité de la tâche "
                             + id
                             + " a été modifiée : "
-                            + ancienne
+                            + anciennePriorite
                             + " → "
-                            + nouvelle
+                            + nouvellePriorite
                             + "."
             );
 
@@ -385,10 +387,10 @@ public class ConsoleUI {
                 "\nVotre action : "
         );
 
-        String action =
+        String actionEcheance =
                 scanner.nextLine();
 
-        switch (action) {
+        switch (actionEcheance) {
 
             case "1":
                 definirEcheance(tache);
@@ -427,24 +429,24 @@ public class ConsoleUI {
                 "Nouvelle échéance : "
         );
 
-        String texte =
+        String texteEcheance =
                 scanner.nextLine();
 
         try {
 
-            LocalDate date =
-                    LocalDate.parse(texte);
+            LocalDate nouvelleEcheance =
+                    LocalDate.parse(texteEcheance);
 
             gestionnaire.modifierEcheance(
                     tache.getId(),
-                    date
+                    nouvelleEcheance
             );
 
             System.out.println(
                     "L'échéance de la tâche "
                             + tache.getId()
                             + " est maintenant : "
-                            + date
+                            + nouvelleEcheance
                             + "."
             );
 
@@ -452,7 +454,7 @@ public class ConsoleUI {
 
             System.out.println(
                     "Erreur : « "
-                            + texte
+                            + texteEcheance
                             + " » n'est pas une date valide."
             );
 

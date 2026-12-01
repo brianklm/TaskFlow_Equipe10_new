@@ -93,7 +93,7 @@ public class GestionFichier {
                             titre,
                             priorite,
                             echeance,
-                            terminee
+                            terminee ? Statut.TERMINEE : Statut.A_FAIRE
                     );
 
                     gestionnaire.ajouterTacheChargee(tache);

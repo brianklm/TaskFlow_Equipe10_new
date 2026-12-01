@@ -11,7 +11,7 @@ public class Tache {
     private Statut statut;                                            // R3 : était boolean terminee
 
     public Tache(int id, String titre, Priorite priorite,
-                 LocalDate echeance, boolean terminee) {
+                 LocalDate echeance, Statut statut) {
 
         if (id <= 0) {
             throw new IllegalArgumentException("L'identifiant doit être positif.");
@@ -25,7 +25,7 @@ public class Tache {
         this.titre = titre.trim();
         this.priorite = priorite == null ? Priorite.NORMALE : priorite;
         this.echeance = echeance;
-        this.statut = terminee ? Statut.TERMINEE : Statut.A_FAIRE;    // R3
+        this.statut = statut;    // R3
     }
 
     public int getId() {

@@ -17,24 +17,24 @@ public class ConsoleUI {
 
     public void demarrer() {
 
-        int choix = -1;
+        int choixMenu = -1;
 
         while (choix != 0) {
 
             afficherMenu();
 
-            System.out.print("Votre choix : ");
+            System.out.print("Votre choixMenu : ");
 
             String saisie = scanner.nextLine();
 
             try {
-                choix = Integer.parseInt(saisie);
+                choixMenu = Integer.parseInt(saisie);
             } catch (NumberFormatException e) {
                 System.out.println("Erreur : choix invalide.");
                 continue;
             }
 
-            switch (choix) {
+            switch (choixMenu) {
 
                 case 1:
                     ajouterTache();

@@ -19,7 +19,7 @@ public class ConsoleUI {
 
         int choixMenu = -1;
 
-        while (choix != 0) {
+        while (choixMenu != 0) {
 
             afficherMenu();
 

@@ -2,7 +2,7 @@
 
 Application Java en console pour gérer une liste de tâches (priorité, échéance et statut), avec sauvegarde locale.
 
-**Cours :** INF1763 — Mini-projet 1 — Automne 2026  
+**Cours :** INF1763 — Mini-projet 2 — Automne 2026
 **Équipe :** n° 10 — Université du Québec en Outaouais
 
 ## Équipe
@@ -37,41 +37,35 @@ Le statut de chaque US est suivi dans les issues GitHub. Une fonctionnalité n'e
 
 ## Prérequis
 
-- JDK 17 ou plus récent
-- Git (pour cloner et contribuer)
-- Aucun composant externe : bibliothèque standard Java uniquement
-
-Vérifier Java :
-
-```bash
-java -version
-javac -version
-```
+- JDK 25
+- Git
+- Maven Wrapper fourni dans le dépôt
+- Connexion Internet pour le premier téléchargement
 
 ## Installation et exécution
+
+Cloner le dépôt :
 
 ```bash
 git clone https://github.com/brianklm/TaskFlow_Equipe10_new.git
 cd TaskFlow_Equipe10_new
 ```
 
-**Sur macOS / Linux**, pour la structure `src/` de l'archive fournie :
+### macOS et Linux
 
 ```bash
-mkdir -p out
-javac -encoding UTF-8 -d out $(find src -name "*.java")
-java -Dfile.encoding=UTF-8 -cp out taskflow.Main
+./mvnw clean package
+java -jar target/taskflow-1.1.0-SNAPSHOT.jar
 ```
 
-**Sur Windows (PowerShell) :**
+### Windows (PowerShell)
 
 ```powershell
-New-Item -ItemType Directory -Force out
-javac -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
-java -Dfile.encoding=UTF-8 -cp out taskflow.Main
+.\mvnw.cmd clean package
+java -jar target/taskflow-1.1.0-SNAPSHOT.jar
 ```
 
-> **Important :** dans certaines versions du dépôt, les sources se trouvent dans `Source/taskflow/` et non `src/taskflow/`. Dans ce cas, remplacer `src` par `Source` dans la commande de compilation.
+Exécuter les commandes depuis la racine du projet.
 
 ## Menu principal
 
@@ -103,19 +97,21 @@ Chaque tâche comprend :
 
 La priorité par défaut est **Normale** et une nouvelle tâche est **à faire**.
 
-## Structure des fichiers Java
+## Structure du projet Maven
 
 ```text
-TaskFlow_Equipe10/
-├── src/
-│   └── taskflow/
-│       ├── Main.java
-│       ├── ConsoleUI.java
-│       ├── Tache.java
-│       ├── Priorite.java
-│       ├── GestionnaireTaches.java
-│       └── GestionFichier.java
+TaskFlow_Equipe10_new/
+├── .github/
+├── .mvn/wrapper/
+├── data/taches.txt
+├── docs/
+├── src/main/java/taskflow/
+├── verification/
+├── .gitattributes
 ├── .gitignore
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
 └── README.md
 ```
 
@@ -125,6 +121,7 @@ TaskFlow_Equipe10/
 | `ConsoleUI.java` | Menu et saisies utilisateur |
 | `Tache.java` | Modèle d'une tâche |
 | `Priorite.java` | Valeurs de priorité |
+| `Statut.java` | États possibles d'une tâche |
 | `GestionnaireTaches.java` | Ajout, consultation et modifications des tâches |
 | `GestionFichier.java` | Lecture et écriture des données |
 
@@ -183,12 +180,12 @@ Exemple :
 
 ```bash
 git switch -c feature/US-01
-git add src/taskflow/Main.java src/taskflow/ConsoleUI.java
+git add src/main/java/taskflow/Main.java src/main/java/taskflow/ConsoleUI.java
 git commit -m "US-01 : afficher le menu et quitter proprement"
 git push -u origin feature/US-01
 ```
 
-Adapter les chemins si le dépôt utilise `Source/`.
+
 
 ## Vérifications recommandées
 
@@ -208,3 +205,19 @@ La suppression d'une tâche, la modification de son titre, le tri, les filtres e
 ## Confidentialité
 
 Utiliser des données fictives pour les démonstrations. Ne jamais publier de mots de passe, de secrets ou de renseignements personnels sensibles dans le dépôt.
+
+## Tests de non-régression
+
+### macOS et Linux
+
+```bash
+bash verification/rejouer.sh
+```
+
+### Windows PowerShell
+
+```powershell
+.\verification\rejouer.ps1
+```
+
+Voir [la documentation Maven](docs/build.md).

@@ -9,12 +9,12 @@ $References = Join-Path $Root "verification\references"
 $Temp = Join-Path ([System.IO.Path]::GetTempPath()) (
     "taskflow-" + [guid]::NewGuid().ToString()
 )
-$Build = Join-Path $Temp "classes"
+$Build = Join-Path $Root "target/classes"
 
 $failed = $false
 $count = 0
 
-New-Item -ItemType Directory -Path $Build -Force | Out-Null
+New-Item -ItemType Directory -Path $Temp -Force | Out-Null
 
 function Invoke-Program {
     param(
@@ -91,26 +91,16 @@ try {
         throw "Dossier des références introuvable : $References"
     }
 
-    $Sources = @(Get-ChildItem (Join-Path $Root "Source") -Recurse -Filter "*.java")
+    Push-Location $Root
+    try {
+        & .\mvnw.cmd -B -ntp clean package
 
-    if ($Sources.Count -eq 0) {
-        throw "Aucun fichier Java trouvé dans Source."
-    }
-
-    $SourceArgs = ($Sources | ForEach-Object {
-        '"' + $_.FullName + '"'
-    }) -join " "
-
-    $Compile = Invoke-Program `
-        -FilePath $javac.Source `
-        -Arguments "-encoding UTF-8 -d `"$Build`" $SourceArgs" `
-        -WorkingDirectory $Root
-
-    if ($Compile.ExitCode -ne 0) {
-        if ($Compile.Stderr) {
-            Write-Host $Compile.Stderr
+        if ($LASTEXITCODE -ne 0) {
+            throw "Compilation Maven impossible."
         }
-        throw "Compilation impossible."
+    }
+    finally {
+        Pop-Location
     }
 
     $ScenarioFiles = @(Get-ChildItem $Scenarios -Filter "*.txt")

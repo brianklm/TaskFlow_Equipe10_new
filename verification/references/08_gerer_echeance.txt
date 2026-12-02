@@ -26,8 +26,8 @@ Votre échéance :
 Tâche ajoutée avec succès.
 
 Identifiant : 1
-Titre : Faire les exercices
-Priorité : Basse
+Titre : Remettre le projet
+Priorité : Normale
 Échéance : Aucune
 Statut : À faire
 
@@ -42,10 +42,57 @@ TASKFLOW — Gestion des tâches
 0. Quitter
 
 Votre choix : 
-MODIFIER LA PRIORITÉ
+GÉRER L'ÉCHÉANCE
 
-Identifiant de la tâche : Priorité actuelle : Basse
-Nouvelle priorité : La priorité de la tâche 1 a été modifiée : Basse → Élevée.
+Identifiant de la tâche : Échéance actuelle : Aucune
+
+1. Définir ou modifier l'échéance
+2. Retirer l'échéance
+0. Annuler
+
+Votre action : Nouvelle échéance : L'échéance de la tâche 1 est maintenant : 2026-12-01.
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+0. Quitter
+
+Votre choix : 
+GÉRER L'ÉCHÉANCE
+
+Identifiant de la tâche : Échéance actuelle : 2026-12-01
+
+1. Définir ou modifier l'échéance
+2. Retirer l'échéance
+0. Annuler
+
+Votre action : Nouvelle échéance : L'échéance de la tâche 1 est maintenant : 2026-12-20.
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+0. Quitter
+
+Votre choix : 
+GÉRER L'ÉCHÉANCE
+
+Identifiant de la tâche : Échéance actuelle : 2026-12-20
+
+1. Définir ou modifier l'échéance
+2. Retirer l'échéance
+0. Annuler
+
+Votre action : L'échéance de la tâche 1 a été retirée.
 
 TASKFLOW — Gestion des tâches
 
@@ -62,8 +109,8 @@ LISTE DES TÂCHES
 
 
 Identifiant : 1
-Titre : Faire les exercices
-Priorité : Élevée
+Titre : Remettre le projet
+Priorité : Normale
 Échéance : Aucune
 Statut : À faire
 -------------------------

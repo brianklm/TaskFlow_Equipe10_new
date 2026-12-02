@@ -6,15 +6,14 @@ SCENARIOS="$ROOT/verification/scenarios"
 REFERENCES="$ROOT/verification/references"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-BUILD="$TMP/classes"
-mkdir -p "$BUILD"
+BUILD="$ROOT/target/classes"
 
 if ! command -v javac >/dev/null 2>&1 || ! command -v java >/dev/null 2>&1; then
   echo "ERREUR : Java (JDK) doit être installé et accessible dans PATH."
   exit 1
 fi
 
-if ! find "$ROOT/Source" -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d "$BUILD"; then
+if ! (cd "$ROOT" && ./mvnw -B -ntp clean package); then
   echo "ÉCHEC : compilation impossible."
   exit 1
 fi
@@ -70,6 +69,11 @@ done
 
 echo
 echo "$count scénario(s) exécuté(s)."
+if [ "$count" -eq 0 ]; then
+  echo "ERREUR : aucun scénario exécuté."
+  exit 1
+fi
+
 if [ "$failed" -eq 0 ]; then
   echo "Tous les scénarios correspondent aux références."
 else

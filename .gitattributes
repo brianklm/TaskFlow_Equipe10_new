@@ -10,3 +10,8 @@
 *.yaml text eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
+
+# Maven Wrapper
+mvnw text eol=lf
+mvnw.cmd text eol=crlf
+*.properties text eol=lf

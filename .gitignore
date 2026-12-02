@@ -1,0 +1,17 @@
+# Maven
+target/
+
+# Compilation Java
+out/
+*.class
+
+# macOS
+.DS_Store
+
+# Journaux
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml

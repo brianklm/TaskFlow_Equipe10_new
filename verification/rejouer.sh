@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 set -uo pipefail
-export LANG=C.UTF-8
-export LC_ALL=C.UTF-8
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SCENARIOS="$ROOT/verification/scenarios"
@@ -37,24 +35,32 @@ for scenario in "$SCENARIOS"/*.txt; do
     continue
   fi
 
+  # Normaliser aussi les entrées des scénarios
+  sed $'s/\r$//' "$scenario" > "$TMP/scenario-normalise.txt"
+  scenario="$TMP/scenario-normalise.txt"
+
   if grep -q '^### RESTART ###$' "$scenario"; then
     sed '/^### RESTART ###$/,$d' "$scenario" > "$TMP/part1.txt"
     sed '1,/^### RESTART ###$/d' "$scenario" > "$TMP/part2.txt"
-    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -cp "$BUILD" taskflow.Main < "$TMP/part1.txt") > "$TMP/out1.txt"; then
+    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp "$BUILD" taskflow.Main < "$TMP/part1.txt") > "$TMP/out1.txt"; then
       echo "[ÉCHEC] Exécution interrompue : $name (avant redémarrage)"; failed=1; continue
     fi
-    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -cp "$BUILD" taskflow.Main < "$TMP/part2.txt") > "$TMP/out2.txt"; then
+    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp "$BUILD" taskflow.Main < "$TMP/part2.txt") > "$TMP/out2.txt"; then
       echo "[ÉCHEC] Exécution interrompue : $name (après redémarrage)"; failed=1; continue
     fi
     cat "$TMP/out1.txt" "$TMP/out2.txt" > "$actual"
   else
-    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -cp "$BUILD" taskflow.Main < "$scenario") > "$actual"; then
+    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp "$BUILD" taskflow.Main < "$scenario") > "$actual"; then
       echo "[ÉCHEC] Exécution interrompue : $name"; failed=1; continue
     fi
   fi
 
   count=$((count + 1))
-  if diff -u "$reference" "$actual"; then
+  # Normalisation des fins de ligne CRLF vers LF
+  sed $'s/\r$//' "$reference" > "$TMP/reference-normalisee.txt"
+  sed $'s/\r$//' "$actual" > "$TMP/actual-normalise.txt"
+
+  if diff -u "$TMP/reference-normalisee.txt" "$TMP/actual-normalise.txt"; then
     echo "[RÉUSSI] $name"
   else
     echo "[ÉCHEC] $name — différence détectée"

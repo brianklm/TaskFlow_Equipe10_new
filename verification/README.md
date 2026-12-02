@@ -8,7 +8,7 @@ Depuis la racine du dépôt, exécuter :
 bash verification/rejouer.sh
 ```
 
-Le script compile les sources de `Source/`, exécute chaque scénario dans un dossier de données temporaire isolé, puis compare la sortie à sa référence avec `diff`. Il ne modifie jamais les références. Il faut disposer d'un JDK (Java et javac) et de Bash.
+Le script compile le projet avec Maven Wrapper, exécute chaque scénario dans un dossier de données temporaire isolé, puis compare la sortie à sa référence avec `diff`. Il ne modifie jamais les références. Il faut disposer du JDK 25 et de Bash ou PowerShell.
 
 Le scénario `09_sauvegarde_rechargement.txt` contient une ligne spéciale `### RESTART ###` : elle demande au script de fermer puis relancer l'application en conservant le même dossier de données. Cela permet de vérifier que la sauvegarde est bien rechargée.
 
@@ -40,3 +40,22 @@ Les différences de fins de ligne CRLF/LF sont prises en compte
 lors de la comparaison des sorties.
 
 Les fichiers de référence restent inchangés.
+
+## Migration Maven
+
+- Maven : 3.10.2
+- Java : 25
+- Sources : src/main/java/taskflow/
+- Classes compilees : target/classes/
+- References : version v1.0.0
+
+La compilation est effectuee automatiquement par Maven Wrapper.
+
+## Validation du 2 decembre 2026
+
+- macOS : compilation reussie.
+- Tests de non-regression : 9/9 reussis.
+- Fichiers de reference : inchanges.
+- Lecture des anciennes donnees : reussie.
+- Sauvegarde sans alteration : reussie.
+- Windows et Linux : validation CI en attente.

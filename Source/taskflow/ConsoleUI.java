@@ -94,76 +94,34 @@ public class ConsoleUI {
 
         System.out.println("\nAJOUTER UNE TÂCHE");
 
-        System.out.print("\nTitre : ");
-        String titre = scanner.nextLine();
+        String titre = demanderTitre();
 
-        if (titre.trim().isEmpty()) {
-            System.out.println(
-                    "Erreur : le titre est obligatoire."
-            );
+        if (titre == null) {
             return;
         }
 
-        System.out.println(
-                "\nPriorité : Basse, Normale ou Élevée"
-        );
+        Priorite priorite = demanderPriorite();
 
-        System.out.println(
-                "Appuyez sur Entrée pour choisir Normale."
-        );
+        if (priorite == null) {
+            return;
+        }
 
-        System.out.print("Votre priorité : ");
-        String textePriorite = scanner.nextLine();
-
-        Priorite priorite;
+        LocalDate echeance;
 
         try {
+            echeance = demanderEcheance();
 
-            priorite =
-                    Priorite.depuisTexte(textePriorite);
-
-        } catch (IllegalArgumentException e) {
+        } catch (DateTimeParseException e) {
 
             System.out.println(
-                    "Erreur : " + e.getMessage()
+                    "Erreur : date ou format invalide."
+            );
+
+            System.out.println(
+                    "Le format attendu est AAAA-MM-JJ."
             );
 
             return;
-        }
-
-        System.out.println(
-                "\nÉchéance au format AAAA-MM-JJ"
-        );
-
-        System.out.println(
-                "Appuyez sur Entrée pour ne pas préciser d'échéance."
-        );
-
-        System.out.print("Votre échéance : ");
-
-        String texteDate = scanner.nextLine();
-
-        LocalDate echeance = null;
-
-        if (!texteDate.trim().isEmpty()) {
-
-            try {
-
-                echeance =
-                        LocalDate.parse(texteDate.trim());
-
-            } catch (DateTimeParseException e) {
-
-                System.out.println(
-                        "Erreur : date ou format invalide."
-                );
-
-                System.out.println(
-                        "Le format attendu est AAAA-MM-JJ."
-                );
-
-                return;
-            }
         }
 
         Tache tache = gestionnaire.ajouterTache(
@@ -179,6 +137,74 @@ public class ConsoleUI {
         afficherDetails(tache);
     }
 
+    private String demanderTitre() {
+
+        System.out.print("Titre : ");
+
+        String titre = scanner.nextLine();
+
+        if (titre.trim().isEmpty()) {
+
+            System.out.println(
+                    "Erreur : le titre ne peut pas être vide."
+            );
+
+            return null;
+        }
+
+        return titre;
+    }
+
+    private Priorite demanderPriorite() {
+
+        System.out.println(
+                "\nPriorité : Basse, Normale, Élevée"
+        );
+
+        System.out.println(
+                "Appuyez sur Entrée pour choisir Normale"
+        );
+
+        System.out.print("Votre priorité : ");
+
+        String textePriorite = scanner.nextLine();
+
+        try {
+
+            return Priorite.depuisTexte(textePriorite);
+
+        } catch (IllegalArgumentException e) {
+
+            System.out.println(
+                    "Erreur : " + e.getMessage()
+            );
+
+            return null;
+        }
+    }
+
+        private LocalDate demanderEcheance()
+                throws DateTimeParseException {
+        
+                System.out.println(
+                        "\nÉchéance au format AAAA-MM-JJ"
+                );
+
+                System.out.println(
+                        "Appuyez sur Entrée pour ne pas préciser d'échéance"
+                );
+
+                System.out.print("Votre échéance : ");
+        
+                String texteEcheance = scanner.nextLine();
+        
+                if (texteEcheance.trim().isEmpty()) {
+                return null;
+                }
+        
+                return LocalDate.parse(texteEcheance);
+        }
+        
     // ==============================
     // AFFICHER
     // ==============================

@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
@@ -141,7 +141,7 @@ try {
 
             $run1 = Invoke-Program `
                 -FilePath $java.Source `
-                -Arguments "-Dfile.encoding=UTF-8 -cp `"$Build`" taskflow.Main" `
+                -Arguments "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp `"$Build`" taskflow.Main" `
                 -InputText $parts[0] `
                 -WorkingDirectory $work
 
@@ -156,7 +156,7 @@ try {
 
             $run2 = Invoke-Program `
                 -FilePath $java.Source `
-                -Arguments "-Dfile.encoding=UTF-8 -cp `"$Build`" taskflow.Main" `
+                -Arguments "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp `"$Build`" taskflow.Main" `
                 -InputText $parts[1] `
                 -WorkingDirectory $work
 
@@ -174,7 +174,7 @@ try {
         else {
             $run = Invoke-Program `
                 -FilePath $java.Source `
-                -Arguments "-Dfile.encoding=UTF-8 -cp `"$Build`" taskflow.Main" `
+                -Arguments "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp `"$Build`" taskflow.Main" `
                 -InputText $scenarioText `
                 -WorkingDirectory $work
 

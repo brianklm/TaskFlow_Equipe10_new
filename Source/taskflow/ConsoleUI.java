@@ -17,24 +17,24 @@ public class ConsoleUI {
 
     public void demarrer() {
 
-        int choix = -1;
+        int choixMenu = -1;
 
-        while (choix != 0) {
+        while (choixMenu != 0) {
 
             afficherMenu();
 
             System.out.print("Votre choix : ");
 
-            String saisie = scanner.nextLine();
+            String saisieMenu = scanner.nextLine();
 
             try {
-                choix = Integer.parseInt(saisie);
+                choixMenu = Integer.parseInt(saisieMenu);
             } catch (NumberFormatException e) {
                 System.out.println("Erreur : choix invalide.");
                 continue;
             }
 
-            switch (choix) {
+            switch (choixMenu) {
 
                 case 1:
                     ajouterTache();
@@ -92,7 +92,7 @@ public class ConsoleUI {
 
     private void ajouterTache() {
 
-        System.out.println("\nAJOUTER UNE TÂCHE");
+        System.out.println("\nAJOUTER UNE TÂCHE\n");
 
         String titre = demanderTitre();
 
@@ -106,10 +106,11 @@ public class ConsoleUI {
             return;
         }
 
-        LocalDate echeance;
+        LocalDate dateEcheance;
 
         try {
-            echeance = demanderEcheance();
+
+            dateEcheance = demanderEcheance();
 
         } catch (DateTimeParseException e) {
 
@@ -127,7 +128,7 @@ public class ConsoleUI {
         Tache tache = gestionnaire.ajouterTache(
                 titre,
                 priorite,
-                echeance
+                dateEcheance
         );
 
         System.out.println(
@@ -146,7 +147,7 @@ public class ConsoleUI {
         if (titre.trim().isEmpty()) {
 
             System.out.println(
-                    "Erreur : le titre ne peut pas être vide."
+                    "Erreur : le titre est obligatoire."
             );
 
             return null;
@@ -158,11 +159,11 @@ public class ConsoleUI {
     private Priorite demanderPriorite() {
 
         System.out.println(
-                "\nPriorité : Basse, Normale, Élevée"
+                "\nPriorité : Basse, Normale ou Élevée"
         );
 
         System.out.println(
-                "Appuyez sur Entrée pour choisir Normale"
+                "Appuyez sur Entrée pour choisir Normale."
         );
 
         System.out.print("Votre priorité : ");
@@ -183,28 +184,28 @@ public class ConsoleUI {
         }
     }
 
-        private LocalDate demanderEcheance()
-                throws DateTimeParseException {
-        
-                System.out.println(
-                        "\nÉchéance au format AAAA-MM-JJ"
-                );
+    private LocalDate demanderEcheance()
+            throws DateTimeParseException {
 
-                System.out.println(
-                        "Appuyez sur Entrée pour ne pas préciser d'échéance"
-                );
+        System.out.println(
+                "\nÉchéance au format AAAA-MM-JJ"
+        );
 
-                System.out.print("Votre échéance : ");
-        
-                String texteEcheance = scanner.nextLine();
-        
-                if (texteEcheance.trim().isEmpty()) {
-                return null;
-                }
-        
-                return LocalDate.parse(texteEcheance);
+        System.out.println(
+                "Appuyez sur Entrée pour ne pas préciser d'échéance."
+        );
+
+        System.out.print("Votre échéance : ");
+
+        String texteEcheance = scanner.nextLine();
+
+        if (texteEcheance.trim().isEmpty()) {
+            return null;
         }
-        
+
+        return LocalDate.parse(texteEcheance.trim());
+    }
+
     // ==============================
     // AFFICHER
     // ==============================
@@ -222,8 +223,7 @@ public class ConsoleUI {
             return;
         }
 
-        for (Tache tache :
-                gestionnaire.getTaches()) {
+        for (Tache tache : gestionnaire.getTaches()) {
 
             afficherDetails(tache);
 
@@ -252,16 +252,9 @@ public class ConsoleUI {
             return;
         }
 
-        Tache tache =
-                gestionnaire.trouverTache(id);
+        Tache tache = trouverTacheOuAfficherErreur(id);
 
         if (tache == null) {
-
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
-            );
-
             return;
         }
 
@@ -300,16 +293,9 @@ public class ConsoleUI {
             return;
         }
 
-        Tache tache =
-                gestionnaire.trouverTache(id);
+        Tache tache = trouverTacheOuAfficherErreur(id);
 
         if (tache == null) {
-
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
-            );
-
             return;
         }
 
@@ -322,29 +308,28 @@ public class ConsoleUI {
                 "Nouvelle priorité : "
         );
 
-        String saisie =
-                scanner.nextLine();
+        String saisiePriorite = scanner.nextLine();
 
         try {
 
-            Priorite nouvelle =
-                    Priorite.depuisTexte(saisie);
+            Priorite nouvellePriorite =
+                    Priorite.depuisTexte(saisiePriorite);
 
-            Priorite ancienne =
+            Priorite anciennePriorite =
                     tache.getPriorite();
 
             gestionnaire.modifierPriorite(
                     id,
-                    nouvelle
+                    nouvellePriorite
             );
 
             System.out.println(
                     "La priorité de la tâche "
                             + id
                             + " a été modifiée : "
-                            + ancienne
+                            + anciennePriorite
                             + " → "
-                            + nouvelle
+                            + nouvellePriorite
                             + "."
             );
 
@@ -376,33 +361,27 @@ public class ConsoleUI {
             return;
         }
 
-        Tache tache =
-                gestionnaire.trouverTache(id);
+        Tache tache = trouverTacheOuAfficherErreur(id);
 
         if (tache == null) {
-
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
-            );
-
             return;
         }
 
         System.out.println(
                 "Échéance actuelle : "
-                        + (tache.getEcheance() == null
-                        ? "Aucune"
-                        : tache.getEcheance())
+                        + formaterEcheance(tache)
         );
 
         System.out.println();
+
         System.out.println(
                 "1. Définir ou modifier l'échéance"
         );
+
         System.out.println(
                 "2. Retirer l'échéance"
         );
+
         System.out.println(
                 "0. Annuler"
         );
@@ -411,12 +390,12 @@ public class ConsoleUI {
                 "\nVotre action : "
         );
 
-        String action =
-                scanner.nextLine();
+        String actionEcheance = scanner.nextLine();
 
-        switch (action) {
+        switch (actionEcheance) {
 
             case "1":
+
                 definirEcheance(tache);
                 break;
 
@@ -435,12 +414,15 @@ public class ConsoleUI {
                 break;
 
             case "0":
+
                 System.out.println(
                         "Opération annulée."
                 );
+
                 break;
 
             default:
+
                 System.out.println(
                         "Erreur : choix invalide."
                 );
@@ -453,24 +435,23 @@ public class ConsoleUI {
                 "Nouvelle échéance : "
         );
 
-        String texte =
-                scanner.nextLine();
+        String texteEcheance = scanner.nextLine();
 
         try {
 
-            LocalDate date =
-                    LocalDate.parse(texte);
+            LocalDate nouvelleEcheance =
+                    LocalDate.parse(texteEcheance);
 
             gestionnaire.modifierEcheance(
                     tache.getId(),
-                    date
+                    nouvelleEcheance
             );
 
             System.out.println(
                     "L'échéance de la tâche "
                             + tache.getId()
                             + " est maintenant : "
-                            + date
+                            + nouvelleEcheance
                             + "."
             );
 
@@ -478,7 +459,7 @@ public class ConsoleUI {
 
             System.out.println(
                     "Erreur : « "
-                            + texte
+                            + texteEcheance
                             + " » n'est pas une date valide."
             );
 
@@ -552,9 +533,34 @@ public class ConsoleUI {
         }
     }
 
+    // R5 : centralisation de la recherche d'une tâche
+    private Tache trouverTacheOuAfficherErreur(int id) {
+
+        Tache tache = gestionnaire.trouverTache(id);
+
+        if (tache == null) {
+
+            System.out.println(
+                    "Erreur : aucune tâche ne correspond à l'identifiant "
+                            + id + "."
+            );
+        }
+
+        return tache;
+    }
+
+    // R5 : centralisation du formatage de l'échéance
+    private String formaterEcheance(Tache tache) {
+
+        return tache.getEcheance() == null
+                ? "Aucune"
+                : tache.getEcheance().toString();
+    }
+
     private void afficherDetails(Tache tache) {
 
         System.out.println();
+
         System.out.println(
                 "Identifiant : " + tache.getId()
         );
@@ -569,9 +575,7 @@ public class ConsoleUI {
 
         System.out.println(
                 "Échéance : "
-                        + (tache.getEcheance() == null
-                        ? "Aucune"
-                        : tache.getEcheance())
+                        + formaterEcheance(tache)
         );
 
         System.out.println(

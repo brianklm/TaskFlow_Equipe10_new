@@ -226,16 +226,9 @@ public class ConsoleUI {
             return;
         }
 
-        Tache tache =
-                gestionnaire.trouverTache(id);
+        Tache tache = trouverTacheOuAfficherErreur(id);
 
         if (tache == null) {
-
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
-            );
-
             return;
         }
 
@@ -274,16 +267,9 @@ public class ConsoleUI {
             return;
         }
 
-        Tache tache =
-                gestionnaire.trouverTache(id);
+        Tache tache = trouverTacheOuAfficherErreur(id);
 
         if (tache == null) {
-
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
-            );
-
             return;
         }
 
@@ -350,24 +336,15 @@ public class ConsoleUI {
             return;
         }
 
-        Tache tache =
-                gestionnaire.trouverTache(id);
+        Tache tache = trouverTacheOuAfficherErreur(id);
 
         if (tache == null) {
-
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
-            );
-
             return;
         }
 
         System.out.println(
                 "Échéance actuelle : "
-                        + (tache.getEcheance() == null
-                        ? "Aucune"
-                        : tache.getEcheance())
+                        + formaterEcheance(tache)
         );
 
         System.out.println();
@@ -526,6 +503,30 @@ public class ConsoleUI {
         }
     }
 
+    // R5 : centralisation de la recherche d'une tâche
+    private Tache trouverTacheOuAfficherErreur(int id) {
+
+        Tache tache = gestionnaire.trouverTache(id);
+
+        if (tache == null) {
+
+            System.out.println(
+                    "Erreur : aucune tâche ne correspond à l'identifiant "
+                            + id + "."
+            );
+        }
+
+        return tache;
+    }
+
+    // R5 : centralisation du formatage de l'échéance
+    private String formaterEcheance(Tache tache) {
+
+        return tache.getEcheance() == null
+                ? "Aucune"
+                : tache.getEcheance().toString();
+    }
+
     private void afficherDetails(Tache tache) {
 
         System.out.println();
@@ -543,9 +544,7 @@ public class ConsoleUI {
 
         System.out.println(
                 "Échéance : "
-                        + (tache.getEcheance() == null
-                        ? "Aucune"
-                        : tache.getEcheance())
+                        + formaterEcheance(tache)
         );
 
         System.out.println(

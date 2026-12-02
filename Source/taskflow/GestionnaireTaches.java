@@ -35,7 +35,7 @@ public class GestionnaireTaches {
                 titre,
                 priorite,
                 echeance,
-                false
+                Statut.A_FAIRE
         );
 
         taches.add(tache);

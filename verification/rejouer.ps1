@@ -4,7 +4,7 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $Scenarios = Join-Path $Root "verification\scenarios"
-$References = Join-Path $Root "verification\references"
+$References = Join-Path $Root "verification\references-v1.1.0"
 
 $Temp = Join-Path ([System.IO.Path]::GetTempPath()) (
     "taskflow-" + [guid]::NewGuid().ToString()

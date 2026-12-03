@@ -59,3 +59,17 @@ La compilation est effectuee automatiquement par Maven Wrapper.
 - Lecture des anciennes donnees : reussie.
 - Sauvegarde sans alteration : reussie.
 - Windows et Linux : validation CI en attente.
+
+## Références de la version 1.1.0
+
+Les références historiques de la version 1.0.0 sont conservées
+dans verification/references/.
+
+Les références adaptées à la version 1.1.0 sont disponibles
+dans verification/references-v1.1.0/.
+
+La seule différence introduite dans les neuf références est
+l'ajout de l'option « 7. Exporter vers Excel » dans le menu.
+
+Les scripts Bash et PowerShell utilisent désormais ces nouvelles
+références pour vérifier les anciennes fonctionnalités.

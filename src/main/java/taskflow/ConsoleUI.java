@@ -524,6 +524,25 @@ public class ConsoleUI {
                 "\nEXPORTER VERS EXCEL"
         );
 
+        try {
+
+            demanderNomEtExporter();
+
+        } catch (NoClassDefFoundError e) {
+
+            // Lancement avec le JAR simple : Apache POI absent du classpath.
+            System.out.println(
+                    "Erreur : la bibliothèque Apache POI est introuvable."
+            );
+
+            System.out.println(
+                    "Lancez TaskFlow avec ses dépendances (voir README, section Export Excel)."
+            );
+        }
+    }
+
+    private void demanderNomEtExporter() {
+
         System.out.println(
                 "Appuyez sur Entrée pour utiliser "
                         + ExportExcel.FICHIER_PAR_DEFAUT + "."

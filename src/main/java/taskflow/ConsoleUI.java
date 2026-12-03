@@ -1,11 +1,15 @@
 package taskflow;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class ConsoleUI {
+
+    private static final Logger logger = LoggerFactory.getLogger(ConsoleUI.class);
 
     private final GestionnaireTaches gestionnaire;
     private final Scanner scanner;
@@ -61,6 +65,8 @@ public class ConsoleUI {
                     break;
 
                 case 0:
+                    logger.info("Fermeture de TaskFlow");
+
                     System.out.println("\nFermeture de TaskFlow.");
                     System.out.println("Au revoir !");
                     break;
@@ -130,6 +136,8 @@ public class ConsoleUI {
                 priorite,
                 dateEcheance
         );
+
+        logger.info("Tâche ajoutée avec succès");
 
         System.out.println(
                 "\nTâche ajoutée avec succès."
@@ -270,6 +278,8 @@ public class ConsoleUI {
 
         gestionnaire.terminerTache(id);
 
+        logger.info("Tâche marquée comme terminée");
+
         System.out.println(
                 "La tâche « "
                         + tache.getTitre()
@@ -322,6 +332,8 @@ public class ConsoleUI {
                     id,
                     nouvellePriorite
             );
+
+            logger.info("Priorité d'une tâche modifiée");
 
             System.out.println(
                     "La priorité de la tâche "
@@ -405,6 +417,8 @@ public class ConsoleUI {
                         tache.getId()
                 );
 
+                logger.info("Échéance d'une tâche retirée");
+
                 System.out.println(
                         "L'échéance de la tâche "
                                 + tache.getId()
@@ -447,6 +461,8 @@ public class ConsoleUI {
                     nouvelleEcheance
             );
 
+            logger.info("Échéance d'une tâche définie ou modifiée");
+
             System.out.println(
                     "L'échéance de la tâche "
                             + tache.getId()
@@ -488,6 +504,8 @@ public class ConsoleUI {
             GestionFichier.sauvegarder(
                     gestionnaire.getTaches()
             );
+
+            logger.info("Sauvegarde des données réussies : {} tâche(s)", gestionnaire.nombreTaches());
 
             System.out.println(
                     "\nSauvegarde réussie : "

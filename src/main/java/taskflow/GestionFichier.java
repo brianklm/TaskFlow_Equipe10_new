@@ -3,12 +3,17 @@ package taskflow;
 import java.io.*;
 import java.time.LocalDate;
 import java.util.List;
+<<<<<<< HEAD:Source/taskflow/GestionFichier.java
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class GestionFichier {
     private static final Logger logger =
         LoggerFactory.getLogger(GestionFichier.class);
+=======
+
+public class GestionFichier {
+>>>>>>> origin/main:src/main/java/taskflow/GestionFichier.java
 
     private static final String FICHIER = "data/taches.txt";
 
@@ -97,7 +102,11 @@ public class GestionFichier {
                             titre,
                             priorite,
                             echeance,
+<<<<<<< HEAD:Source/taskflow/GestionFichier.java
                             terminee
+=======
+                            terminee ? Statut.TERMINEE : Statut.A_FAIRE
+>>>>>>> origin/main:src/main/java/taskflow/GestionFichier.java
                     );
 
                     gestionnaire.ajouterTacheChargee(tache);
@@ -109,9 +118,12 @@ public class GestionFichier {
                     );
                 }
             }
+<<<<<<< HEAD:Source/taskflow/GestionFichier.java
         }catch (IOException e) {
             logger.error("Échec du chargement des données depuis le fichier.");
             throw e;
+=======
+>>>>>>> origin/main:src/main/java/taskflow/GestionFichier.java
         }
 
         return gestionnaire;

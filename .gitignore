@@ -1,0 +1,20 @@
+# Maven
+target/
+
+# Compilation Java
+out/
+*.class
+
+# macOS
+.DS_Store
+
+# Journaux
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+
+# Exports Excel générés par l'application (C3)
+exports/

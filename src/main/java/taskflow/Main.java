@@ -1,10 +1,16 @@
 package taskflow;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.io.IOException;
 
 public class Main {
 
+    private static final Logger logger = LoggerFactory.getLogger(Main.class);
+
     public static void main(String[] args) {
+
+        logger.info("Démarrage de TaskFlow");
 
         System.out.println(
                 "TASKFLOW — Gestion des tâches"
@@ -16,6 +22,8 @@ public class Main {
 
             gestionnaire =
                     GestionFichier.charger();
+
+                    logger.info("Chargement des données terminé : {} tache(s)", gestionnaire.nombreTaches());
 
             if (gestionnaire.nombreTaches() == 0) {
 
@@ -42,19 +50,22 @@ public class Main {
 
         } catch (IOException e) {
 
-            System.out.println(
-                    "\nErreur : le fichier de données est illisible ou mal formé."
-            );
+                logger.info("Démarrage interrompu : échec du chargement des données");
 
-            System.out.println(
-                    "Démarrage interrompu. "
-                    + "Le fichier n'a pas été modifié."
-            );
+                System.out.println(
+                        "\nErreur : le fichier de données est illisible ou mal formé."
+                );
 
-            return;
+                System.out.println(
+                        "Démarrage interrompu. "
+                        + "Le fichier n'a pas été modifié."
+                );
+                
+                return;
         }
-
+        
         ConsoleUI console =
+
                 new ConsoleUI(gestionnaire);
 
         console.demarrer();

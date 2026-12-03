@@ -13,9 +13,24 @@ if ! command -v javac >/dev/null 2>&1 || ! command -v java >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! (cd "$ROOT" && ./mvnw -B -ntp clean package); then
+if ! (cd "$ROOT" && ./mvnw -B -ntp clean package org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -DincludeScope=runtime -Dmdep.outputFile=target/classpath.txt); then
   echo "ÉCHEC : compilation impossible."
   exit 1
+fi
+
+# Construire le classpath avec les dependances Maven.
+CLASSPATH="$BUILD"
+CLASSPATH_FILE="$ROOT/target/classpath.txt"
+
+if [ ! -f "$CLASSPATH_FILE" ]; then
+  echo "ERREUR : classpath Maven introuvable."
+  exit 1
+fi
+
+DEPENDENCIES="$(cat "$CLASSPATH_FILE")"
+
+if [ -n "$DEPENDENCIES" ]; then
+  CLASSPATH="$BUILD:$DEPENDENCIES"
 fi
 
 failed=0
@@ -41,15 +56,15 @@ for scenario in "$SCENARIOS"/*.txt; do
   if grep -q '^### RESTART ###$' "$scenario"; then
     sed '/^### RESTART ###$/,$d' "$scenario" > "$TMP/part1.txt"
     sed '1,/^### RESTART ###$/d' "$scenario" > "$TMP/part2.txt"
-    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp "$BUILD" taskflow.Main < "$TMP/part1.txt") > "$TMP/out1.txt"; then
+    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp "$CLASSPATH" taskflow.Main < "$TMP/part1.txt") > "$TMP/out1.txt"; then
       echo "[ÉCHEC] Exécution interrompue : $name (avant redémarrage)"; failed=1; continue
     fi
-    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp "$BUILD" taskflow.Main < "$TMP/part2.txt") > "$TMP/out2.txt"; then
+    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp "$CLASSPATH" taskflow.Main < "$TMP/part2.txt") > "$TMP/out2.txt"; then
       echo "[ÉCHEC] Exécution interrompue : $name (après redémarrage)"; failed=1; continue
     fi
     cat "$TMP/out1.txt" "$TMP/out2.txt" > "$actual"
   else
-    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp "$BUILD" taskflow.Main < "$scenario") > "$actual"; then
+    if ! (cd "$work" && java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp "$CLASSPATH" taskflow.Main < "$scenario") > "$actual"; then
       echo "[ÉCHEC] Exécution interrompue : $name"; failed=1; continue
     fi
   fi

@@ -1,0 +1,16 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24728 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------------< ca.inf1763.equipe10:taskflow >--------------------
+[INFO] Building TaskFlow 1.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.11.0:tree (default-cli) @ taskflow ---
+[INFO] ca.inf1763.equipe10:taskflow:jar:1.1.0-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.220 s
+[INFO] Finished at: 2026-12-03T09:02:46-05:00
+[INFO] ------------------------------------------------------------------------

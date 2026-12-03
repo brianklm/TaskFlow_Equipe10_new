@@ -78,6 +78,7 @@ TASKFLOW — Gestion des tâches
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder les données
+7. Exporter vers Excel
 0. Quitter
 ```
 
@@ -124,6 +125,7 @@ TaskFlow_Equipe10_new/
 | `Statut.java` | États possibles d'une tâche |
 | `GestionnaireTaches.java` | Ajout, consultation et modifications des tâches |
 | `GestionFichier.java` | Lecture et écriture des données |
+| `ExportExcel.java` | Export des tâches au format Excel `.xlsx` (Apache POI) |
 
 ## Sauvegarde locale
 
@@ -148,6 +150,70 @@ Exemple de **lignes de données** (sans en-tête) :
 - Les données sont chargées au démarrage lorsque le fichier existe.
 - La sauvegarde est déclenchée depuis le menu.
 - Le format actuel n'est pas un CSV complet avec échappement : éviter les points-virgules dans les titres.
+
+## Export Excel
+
+L'option **7. Exporter vers Excel** enregistre la liste des tâches dans un classeur Excel (`.xlsx`) produit avec Apache POI (`org.apache.poi:poi-ooxml` 5.5.1).
+
+### Lancer TaskFlow avec ses dépendances
+
+Le JAR simple (`java -jar target/taskflow-1.1.0-SNAPSHOT.jar`) ne contient pas Apache POI : l'export y affiche « la bibliothèque Apache POI est introuvable ». Pour utiliser l'export, lancer l'application avec le classpath Maven complet, depuis la racine du projet.
+
+Windows (PowerShell) :
+
+```powershell
+.\mvnw.cmd clean package
+.\mvnw.cmd -q dependency:build-classpath "-Dmdep.outputFile=target/classpath.txt"
+java -cp "target/classes;$(Get-Content target/classpath.txt)" taskflow.Main
+```
+
+macOS et Linux :
+
+```bash
+./mvnw clean package
+./mvnw -q dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+java -cp "target/classes:$(cat target/classpath.txt)" taskflow.Main
+```
+
+Un JAR autonome incluant les dépendances est prévu pour la phase 5.
+
+### Nom et emplacement du fichier
+
+Après le choix de l'option 7, l'application demande le nom du fichier :
+
+- **Entrée sans rien saisir** : le fichier par défaut **`exports/taches.xlsx`** est utilisé, relatif au dossier où l'application est lancée. Le dossier `exports/` est créé automatiquement s'il n'existe pas.
+- **Nom saisi** : l'extension `.xlsx` est ajoutée si elle manque (`rapport` devient `rapport.xlsx`). Un chemin peut être indiqué (`rapports/decembre`), mais le dossier doit déjà exister.
+- Le chemin réellement utilisé est affiché : `Export réussi : exports\taches.xlsx (3 tâche(s))`.
+- Un fichier existant portant le même nom est remplacé.
+
+### Contenu du classeur
+
+Le classeur contient une feuille nommée **« Tâches »**. La ligne 1 est l'en-tête, puis une ligne par tâche :
+
+| ID | Titre | Priorité | Échéance | Statut |
+|---|---|---|---|---|
+| 1 | Préparer la présentation du sprint | Élevée | 2026-12-10 | À faire |
+| 3 | Mettre à jour la documentation du projet | Normale | | À faire |
+
+- Les valeurs sont identiques à celles de l'option 2 (Afficher les tâches).
+- L'échéance est une vraie date Excel affichée au format `AAAA-MM-JJ` ; une tâche sans échéance laisse la cellule vide.
+- Un exemple avec des données fictives est fourni : [`docs/demo/export_demo.xlsx`](docs/demo/export_demo.xlsx).
+
+### Liste vide
+
+Si aucune tâche n'existe, l'export réussit quand même : le classeur est créé avec **uniquement la ligne d'en-tête** et l'application affiche `Export réussi : exports\taches.xlsx (0 tâche(s))`.
+
+### En cas d'échec
+
+| Situation | Message affiché |
+|---|---|
+| Le dossier saisi n'existe pas | `Erreur : le dossier de « … » est introuvable.` |
+| Le fichier est ouvert dans Excel (Windows) | `Erreur : impossible d'écrire le fichier « … ».` puis `S'il est ouvert dans Excel, fermez-le puis réessayez.` |
+| Apache POI absent (JAR simple) | `Erreur : la bibliothèque Apache POI est introuvable.` |
+
+Aucune trace d'exception n'est affichée, aucun message de succès n'apparaît, les tâches ne sont pas modifiées et le menu principal s'affiche de nouveau.
+
+Les fichiers exportés dans `exports/` ne sont pas versionnés (voir `.gitignore`). Utiliser des données fictives pour les démonstrations.
 
 ## Exemple d'utilisation
 

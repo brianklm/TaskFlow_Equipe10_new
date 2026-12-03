@@ -1,6 +1,8 @@
 package taskflow;
 
 import java.io.IOException;
+import java.nio.file.NoSuchFileException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
@@ -60,6 +62,10 @@ public class ConsoleUI {
                     sauvegarder();
                     break;
 
+                case 7:
+                    exporterExcel();
+                    break;
+
                 case 0:
                     System.out.println("\nFermeture de TaskFlow.");
                     System.out.println("Au revoir !");
@@ -82,6 +88,7 @@ public class ConsoleUI {
         System.out.println("4. Modifier la priorité d'une tâche");
         System.out.println("5. Gérer l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
+        System.out.println("7. Exporter vers Excel");
         System.out.println("0. Quitter");
         System.out.println();
     }
@@ -506,7 +513,83 @@ public class ConsoleUI {
             );
         }
     }
+    // ==============================
+    // EXPORT EXCEL (C3)
+    // ==============================
 
+    private void exporterExcel() {
+
+        System.out.println(
+                "\nEXPORTER VERS EXCEL"
+        );
+
+        try {
+
+            demanderNomEtExporter();
+
+        } catch (NoClassDefFoundError e) {
+
+            // Lancement avec le JAR simple : Apache POI absent du classpath.
+            System.out.println(
+                    "Erreur : la bibliothèque Apache POI est introuvable."
+            );
+
+            System.out.println(
+                    "Lancez TaskFlow avec ses dépendances (voir README, section Export Excel)."
+            );
+        }
+    }
+
+    private void demanderNomEtExporter() {
+
+        System.out.println(
+                "Appuyez sur Entrée pour utiliser "
+                        + ExportExcel.FICHIER_PAR_DEFAUT + "."
+        );
+
+        System.out.print(
+                "Nom du fichier : "
+        );
+
+        Path fichier = ExportExcel.cheminDepuisSaisie(
+                scanner.nextLine()
+        );
+
+        try {
+
+            int nombre = ExportExcel.exporter(
+                    gestionnaire.getTaches(),
+                    fichier
+            );
+
+            System.out.println(
+                    "Export réussi : " + fichier
+                            + " (" + nombre + " tâche(s))"
+            );
+
+        } catch (NoSuchFileException e) {
+
+            System.out.println(
+                    "Erreur : le dossier de « " + fichier
+                            + " » est introuvable."
+            );
+
+            System.out.println(
+                    "Vérifiez le chemin saisi. Aucun fichier n'a été créé."
+            );
+
+        } catch (IOException e) {
+
+            System.out.println(
+                    "Erreur : impossible d'écrire le fichier « "
+                            + fichier + " »."
+            );
+
+            System.out.println(
+                    "S'il est ouvert dans Excel, fermez-le puis réessayez."
+            );
+        }
+    }
     // ==============================
     // UTILITAIRES
     // ==============================

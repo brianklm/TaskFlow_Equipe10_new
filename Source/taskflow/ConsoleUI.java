@@ -5,8 +5,13 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class ConsoleUI {
 
+        private static final Logger logger =
+        LoggerFactory.getLogger(ConsoleUI.class);
     private final GestionnaireTaches gestionnaire;
     private final Scanner scanner;
 
@@ -30,6 +35,7 @@ public class ConsoleUI {
             try {
                 choix = Integer.parseInt(saisie);
             } catch (NumberFormatException e) {
+                logger.warn("Saisie invalide : le choix du menu doit être un nombre.");
                 System.out.println("Erreur : choix invalide.");
                 continue;
             }
@@ -66,7 +72,8 @@ public class ConsoleUI {
                     break;
 
                 default:
-                    System.out.println("Erreur : choix invalide.");
+                        logger.warn("Choix de menu invalide.");
+                        System.out.println("Erreur : choix invalide.");
             }
         }
     }
@@ -98,10 +105,9 @@ public class ConsoleUI {
         String titre = scanner.nextLine();
 
         if (titre.trim().isEmpty()) {
-            System.out.println(
-                    "Erreur : le titre est obligatoire."
-            );
-            return;
+                logger.warn("Tentative d'ajout d'une tâche avec un titre vide.");
+                System.out.println( "Erreur : le titre est obligatoire.");
+                return;
         }
 
         System.out.println(
@@ -123,6 +129,7 @@ public class ConsoleUI {
                     Priorite.depuisTexte(textePriorite);
 
         } catch (IllegalArgumentException e) {
+            logger.warn("Priorité invalide lors de l'ajout d'une tâche.");
 
             System.out.println(
                     "Erreur : " + e.getMessage()
@@ -153,7 +160,7 @@ public class ConsoleUI {
                         LocalDate.parse(texteDate.trim());
 
             } catch (DateTimeParseException e) {
-
+                logger.warn("Date d'échéance invalide lors de l'ajout d'une tâche.");
                 System.out.println(
                         "Erreur : date ou format invalide."
                 );
@@ -230,6 +237,7 @@ public class ConsoleUI {
                 gestionnaire.trouverTache(id);
 
         if (tache == null) {
+logger.warn("Identifiant de tâche inexistant lors de la demande de terminaison.");
 
             System.out.println(
                     "Erreur : aucune tâche ne correspond à l'identifiant "
@@ -279,6 +287,7 @@ public class ConsoleUI {
 
         if (tache == null) {
 
+            logger.warn("Identifiant de tâche inexistant lors de la demande de modification de priorité.");
             System.out.println(
                     "Erreur : aucune tâche ne correspond à l'identifiant "
                             + id + "."
@@ -323,7 +332,7 @@ public class ConsoleUI {
             );
 
         } catch (IllegalArgumentException e) {
-
+            logger.warn("Tentative de modification avec une priorité invalide.");
             System.out.println(
                     "Erreur : la priorité doit être Basse, Normale ou Élevée."
             );
@@ -354,6 +363,7 @@ public class ConsoleUI {
                 gestionnaire.trouverTache(id);
 
         if (tache == null) {
+                logger.warn("Identifiant de tâche inexistant lors de la gestion de l'échéance.");
 
             System.out.println(
                     "Erreur : aucune tâche ne correspond à l'identifiant "
@@ -415,6 +425,7 @@ public class ConsoleUI {
                 break;
 
             default:
+                logger.warn("Action invalide dans le menu de gestion des échéances.");
                 System.out.println(
                         "Erreur : choix invalide."
                 );
@@ -449,6 +460,7 @@ public class ConsoleUI {
             );
 
         } catch (DateTimeParseException e) {
+                logger.warn("Date invalide lors de la définition d'une échéance.");
 
             System.out.println(
                     "Erreur : « "
@@ -490,6 +502,7 @@ public class ConsoleUI {
 
         } catch (IOException e) {
 
+            logger.error("Échec de la sauvegarde des données.");
             System.out.println(
                     "Erreur : impossible d'écrire dans le fichier de données."
             );
@@ -517,6 +530,7 @@ public class ConsoleUI {
             );
 
         } catch (NumberFormatException e) {
+                logger.warn("Identifiant de tâche invalide : valeur non numérique.");
 
             System.out.println(
                     "Erreur : l'identifiant doit être un nombre."

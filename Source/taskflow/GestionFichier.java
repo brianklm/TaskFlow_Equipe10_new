@@ -3,8 +3,12 @@ package taskflow;
 import java.io.*;
 import java.time.LocalDate;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class GestionFichier {
+    private static final Logger logger =
+        LoggerFactory.getLogger(GestionFichier.class);
 
     private static final String FICHIER = "data/taches.txt";
 
@@ -105,6 +109,9 @@ public class GestionFichier {
                     );
                 }
             }
+        }catch (IOException e) {
+            logger.error("Échec du chargement des données depuis le fichier.");
+            throw e;
         }
 
         return gestionnaire;

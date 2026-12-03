@@ -93,7 +93,7 @@ try {
 
     Push-Location $Root
     try {
-        & .\mvnw.cmd -B -ntp clean package
+        & .\mvnw.cmd -B -ntp clean package org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath "-DincludeScope=runtime" "-Dmdep.outputFile=target/classpath.txt"
 
         if ($LASTEXITCODE -ne 0) {
             throw "Compilation Maven impossible."
@@ -101,6 +101,20 @@ try {
     }
     finally {
         Pop-Location
+    }
+
+    # Construire le classpath avec les dependances Maven.
+    $ClasspathFile = Join-Path $Root "target/classpath.txt"
+
+    if (-not (Test-Path $ClasspathFile)) {
+        throw "Classpath Maven introuvable."
+    }
+
+    $Dependencies = [System.IO.File]::ReadAllText($ClasspathFile).Trim()
+    $Classpath = $Build
+
+    if ($Dependencies) {
+        $Classpath = $Build + [System.IO.Path]::PathSeparator + $Dependencies
     }
 
     $ScenarioFiles = @(Get-ChildItem $Scenarios -Filter "*.txt")
@@ -131,7 +145,7 @@ try {
 
             $run1 = Invoke-Program `
                 -FilePath $java.Source `
-                -Arguments "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp `"$Build`" taskflow.Main" `
+                -Arguments "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp `"$Classpath`" taskflow.Main" `
                 -InputText $parts[0] `
                 -WorkingDirectory $work
 
@@ -146,7 +160,7 @@ try {
 
             $run2 = Invoke-Program `
                 -FilePath $java.Source `
-                -Arguments "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp `"$Build`" taskflow.Main" `
+                -Arguments "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp `"$Classpath`" taskflow.Main" `
                 -InputText $parts[1] `
                 -WorkingDirectory $work
 
@@ -164,7 +178,7 @@ try {
         else {
             $run = Invoke-Program `
                 -FilePath $java.Source `
-                -Arguments "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp `"$Build`" taskflow.Main" `
+                -Arguments "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -cp `"$Classpath`" taskflow.Main" `
                 -InputText $scenarioText `
                 -WorkingDirectory $work
 

@@ -2,6 +2,7 @@ package taskflow;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import java.io.IOException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
@@ -9,18 +10,11 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class ConsoleUI {
 
-<<<<<<< HEAD:Source/taskflow/ConsoleUI.java
-        private static final Logger logger =
-        LoggerFactory.getLogger(ConsoleUI.class);
-=======
     private static final Logger logger = LoggerFactory.getLogger(ConsoleUI.class);
 
->>>>>>> origin/main:src/main/java/taskflow/ConsoleUI.java
     private final GestionnaireTaches gestionnaire;
     private final Scanner scanner;
 
@@ -87,8 +81,8 @@ public class ConsoleUI {
                     break;
 
                 default:
-                        logger.warn("Choix de menu invalide.");
-                        System.out.println("Erreur : choix invalide.");
+                    logger.warn("Choix de menu invalide.");
+                    System.out.println("Erreur : choix invalide.");
             }
         }
     }
@@ -136,6 +130,7 @@ public class ConsoleUI {
             dateEcheance = demanderEcheance();
 
         } catch (DateTimeParseException e) {
+            logger.warn("Date d’échéance invalide lors de l’ajout d’une tâche.");
 
             System.out.println(
                     "Erreur : date ou format invalide."
@@ -170,18 +165,13 @@ public class ConsoleUI {
         String titre = scanner.nextLine();
 
         if (titre.trim().isEmpty()) {
-<<<<<<< HEAD:Source/taskflow/ConsoleUI.java
-                logger.warn("Tentative d'ajout d'une tâche avec un titre vide.");
-                System.out.println( "Erreur : le titre est obligatoire.");
-                return;
-=======
+            logger.warn("Tentative d’ajout d’une tâche avec un titre vide.");
 
             System.out.println(
                     "Erreur : le titre est obligatoire."
             );
 
             return null;
->>>>>>> origin/main:src/main/java/taskflow/ConsoleUI.java
         }
 
         return titre;
@@ -231,32 +221,8 @@ public class ConsoleUI {
 
         String texteEcheance = scanner.nextLine();
 
-<<<<<<< HEAD:Source/taskflow/ConsoleUI.java
-        LocalDate echeance = null;
-
-        if (!texteDate.trim().isEmpty()) {
-
-            try {
-
-                echeance =
-                        LocalDate.parse(texteDate.trim());
-
-            } catch (DateTimeParseException e) {
-                logger.warn("Date d'échéance invalide lors de l'ajout d'une tâche.");
-                System.out.println(
-                        "Erreur : date ou format invalide."
-                );
-
-                System.out.println(
-                        "Le format attendu est AAAA-MM-JJ."
-                );
-
-                return;
-            }
-=======
         if (texteEcheance.trim().isEmpty()) {
             return null;
->>>>>>> origin/main:src/main/java/taskflow/ConsoleUI.java
         }
 
         return LocalDate.parse(texteEcheance.trim());
@@ -311,16 +277,6 @@ public class ConsoleUI {
         Tache tache = trouverTacheOuAfficherErreur(id);
 
         if (tache == null) {
-<<<<<<< HEAD:Source/taskflow/ConsoleUI.java
-logger.warn("Identifiant de tâche inexistant lors de la demande de terminaison.");
-
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
-            );
-
-=======
->>>>>>> origin/main:src/main/java/taskflow/ConsoleUI.java
             return;
         }
 
@@ -364,16 +320,6 @@ logger.warn("Identifiant de tâche inexistant lors de la demande de terminaison.
         Tache tache = trouverTacheOuAfficherErreur(id);
 
         if (tache == null) {
-<<<<<<< HEAD:Source/taskflow/ConsoleUI.java
-
-            logger.warn("Identifiant de tâche inexistant lors de la demande de modification de priorité.");
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
-            );
-
-=======
->>>>>>> origin/main:src/main/java/taskflow/ConsoleUI.java
             return;
         }
 
@@ -444,16 +390,6 @@ logger.warn("Identifiant de tâche inexistant lors de la demande de terminaison.
         Tache tache = trouverTacheOuAfficherErreur(id);
 
         if (tache == null) {
-<<<<<<< HEAD:Source/taskflow/ConsoleUI.java
-                logger.warn("Identifiant de tâche inexistant lors de la gestion de l'échéance.");
-
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
-            );
-
-=======
->>>>>>> origin/main:src/main/java/taskflow/ConsoleUI.java
             return;
         }
 
@@ -514,11 +450,7 @@ logger.warn("Identifiant de tâche inexistant lors de la demande de terminaison.
                 break;
 
             default:
-<<<<<<< HEAD:Source/taskflow/ConsoleUI.java
                 logger.warn("Action invalide dans le menu de gestion des échéances.");
-=======
-
->>>>>>> origin/main:src/main/java/taskflow/ConsoleUI.java
                 System.out.println(
                         "Erreur : choix invalide."
                 );
@@ -554,7 +486,7 @@ logger.warn("Identifiant de tâche inexistant lors de la demande de terminaison.
             );
 
         } catch (DateTimeParseException e) {
-                logger.warn("Date invalide lors de la définition d'une échéance.");
+            logger.warn("Date invalide lors de la définition d'une échéance.");
 
             System.out.println(
                     "Erreur : « "
@@ -702,7 +634,7 @@ logger.warn("Identifiant de tâche inexistant lors de la demande de terminaison.
             );
 
         } catch (NumberFormatException e) {
-                logger.warn("Identifiant de tâche invalide : valeur non numérique.");
+            logger.warn("Identifiant de tâche invalide : valeur non numérique.");
 
             System.out.println(
                     "Erreur : l'identifiant doit être un nombre."
@@ -718,6 +650,7 @@ logger.warn("Identifiant de tâche inexistant lors de la demande de terminaison.
         Tache tache = gestionnaire.trouverTache(id);
 
         if (tache == null) {
+            logger.warn("Identifiant de tâche inexistant.");
 
             System.out.println(
                     "Erreur : aucune tâche ne correspond à l'identifiant "

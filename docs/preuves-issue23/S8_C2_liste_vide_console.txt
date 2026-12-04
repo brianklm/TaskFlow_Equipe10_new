@@ -1,0 +1,36 @@
+TASKFLOW — Gestion des tâches
+
+Aucun fichier de données trouvé ou aucune tâche enregistrée.
+L'application démarre avec une liste vide.
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+7. Exporter vers Excel
+0. Quitter
+
+Votre choix : 
+EXPORTER VERS EXCEL
+Appuyez sur Entrée pour utiliser exports\taches.xlsx.
+Nom du fichier : 2026-12-04T05:07:24.467973500Z main ERROR Log4j API could not find a logging provider.
+Export réussi : exports\taches.xlsx (0 tâche(s))
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+7. Exporter vers Excel
+0. Quitter
+
+Votre choix : 
+Fermeture de TaskFlow.
+Au revoir !

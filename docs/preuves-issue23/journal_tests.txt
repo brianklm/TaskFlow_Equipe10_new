@@ -1,0 +1,71 @@
+=== Issue 23 – Journal de validation de l'export Excel ===
+Exécuté le : 2026-12-04T00:07:17
+Java : 25.0.1 | OS : Windows 11
+
+--- S1a – Une seule tâche ---
+Fichier : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\S1a_une_tache.xlsx (3681 octets)
+Feuille : Tâches
+L1  | ID [STRING] | Titre [STRING] | Priorité [STRING] | Échéance [STRING] | Statut [STRING] | 
+L2  | 1 [NUMERIC] | Planifier la rétrospective [STRING] | Normale [STRING] | 2026-12-10 [NUMERIC] | À faire [STRING] | 
+
+--- S1b – Plusieurs tâches ---
+Fichier : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\S1b_plusieurs_taches.xlsx (3850 octets)
+Feuille : Tâches
+L1  | ID [STRING] | Titre [STRING] | Priorité [STRING] | Échéance [STRING] | Statut [STRING] | 
+L2  | 1 [NUMERIC] | Préparer la démo du sprint [STRING] | Élevée [STRING] | 2026-12-10 [NUMERIC] | À faire [STRING] | 
+L3  | 2 [NUMERIC] | Réviser l'intra INF1763 [STRING] | Normale [STRING] |  [BLANK] | À faire [STRING] | 
+L4  | 3 [NUMERIC] | Corriger le bogue #17 [STRING] | Basse [STRING] | 2026-11-28 [NUMERIC] | Terminée [STRING] | 
+L5  | 4 [NUMERIC] | Rédiger le README [STRING] | Normale [STRING] | 2026-12-15 [NUMERIC] | À faire [STRING] | 
+
+--- S2 – Liste vide ---
+Fichier : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\S2_liste_vide.xlsx (3608 octets)
+Feuille : Tâches
+L1  | ID [STRING] | Titre [STRING] | Priorité [STRING] | Échéance [STRING] | Statut [STRING] | 
+
+--- S3 – Titres accentués ---
+Fichier : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\S3_titres_accentues.xlsx (3854 octets)
+Feuille : Tâches
+L1  | ID [STRING] | Titre [STRING] | Priorité [STRING] | Échéance [STRING] | Statut [STRING] | 
+L2  | 1 [NUMERIC] | Réviser l'été — àâäçéèêëîïôöûùüÿ [STRING] | Élevée [STRING] |  [BLANK] | À faire [STRING] | 
+L3  | 2 [NUMERIC] | ÉLÈVE À L'ÉCOLE : ÇA MARCHE Ô ŒUVRE [STRING] | Normale [STRING] |  [BLANK] | Terminée [STRING] | 
+L4  | 3 [NUMERIC] | Tâche n° 3 « naïveté » et cœur [STRING] | Basse [STRING] |  [BLANK] | À faire [STRING] | 
+
+--- S4 – Avec / sans échéance ---
+Fichier : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\S4_echeances.xlsx (3788 octets)
+Feuille : Tâches
+L1  | ID [STRING] | Titre [STRING] | Priorité [STRING] | Échéance [STRING] | Statut [STRING] | 
+L2  | 1 [NUMERIC] | Remettre le mini-projet 2 [STRING] | Élevée [STRING] | 2026-12-12 [NUMERIC] | À faire [STRING] | 
+L3  | 2 [NUMERIC] | Lire la documentation Maven [STRING] | Normale [STRING] |  [BLANK] | À faire [STRING] | 
+L4  | 3 [NUMERIC] | Tâche du 29 février [STRING] | Basse [STRING] | 2028-02-29 [NUMERIC] | À faire [STRING] | 
+
+--- S5 – Statut ---
+Fichier : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\S5_statut.xlsx (3784 octets)
+Feuille : Tâches
+L1  | ID [STRING] | Titre [STRING] | Priorité [STRING] | Échéance [STRING] | Statut [STRING] | 
+L2  | 1 [NUMERIC] | Préparer la démo du sprint [STRING] | Élevée [STRING] |  [BLANK] | À faire [STRING] | 
+L3  | 3 [NUMERIC] | Corriger le bogue #17 [STRING] | Basse [STRING] |  [BLANK] | Terminée [STRING] | 
+L4  | 5 [NUMERIC] | Configurer le fat-jar [STRING] | Normale [STRING] |  [BLANK] | Terminée [STRING] | 
+
+--- S6a – Dossier inexistant ---
+Chemin : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\dossier_qui_n_existe_pas\export.xlsx
+Exception : NoSuchFileException : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\dossier_qui_n_existe_pas
+Fichier créé ? false
+
+--- S6b – Parent qui est un fichier ---
+Chemin : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\je_suis_un_fichier.txt\export.xlsx
+Exception : NoSuchFileException : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\je_suis_un_fichier.txt
+
+--- S7a – Calcul du chemin ---
+''               -> exports\taches.xlsx
+'rapport'        -> rapport.xlsx
+'Rapport.XLSX'   -> Rapport.XLSX
+
+--- S7b – Nom personnalisé ---
+Fichier : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23\Rapport Équipe10 décembre.xlsx (3850 octets)
+Feuille : Tâches
+L1  | ID [STRING] | Titre [STRING] | Priorité [STRING] | Échéance [STRING] | Statut [STRING] | 
+L2  | 1 [NUMERIC] | Préparer la démo du sprint [STRING] | Élevée [STRING] | 2026-12-10 [NUMERIC] | À faire [STRING] | 
+L3  | 2 [NUMERIC] | Réviser l'intra INF1763 [STRING] | Normale [STRING] |  [BLANK] | À faire [STRING] | 
+L4  | 3 [NUMERIC] | Corriger le bogue #17 [STRING] | Basse [STRING] | 2026-11-28 [NUMERIC] | Terminée [STRING] | 
+L5  | 4 [NUMERIC] | Rédiger le README [STRING] | Normale [STRING] | 2026-12-15 [NUMERIC] | À faire [STRING] | 
+

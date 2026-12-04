@@ -1,0 +1,139 @@
+TASKFLOW — Gestion des tâches
+
+Aucun fichier de données trouvé ou aucune tâche enregistrée.
+L'application démarre avec une liste vide.
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+7. Exporter vers Excel
+0. Quitter
+
+Votre choix : 
+AJOUTER UNE TÂCHE
+
+Titre : 
+Priorité : Basse, Normale ou Élevée
+Appuyez sur Entrée pour choisir Normale.
+Votre priorité : 
+Échéance au format AAAA-MM-JJ
+Appuyez sur Entrée pour ne pas préciser d'échéance.
+Votre échéance : 
+Tâche ajoutée avec succès.
+
+Identifiant : 1
+Titre : Préparer la démo du sprint
+Priorité : Élevée
+Échéance : 2026-12-10
+Statut : À faire
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+7. Exporter vers Excel
+0. Quitter
+
+Votre choix : 
+AJOUTER UNE TÂCHE
+
+Titre : 
+Priorité : Basse, Normale ou Élevée
+Appuyez sur Entrée pour choisir Normale.
+Votre priorité : 
+Échéance au format AAAA-MM-JJ
+Appuyez sur Entrée pour ne pas préciser d'échéance.
+Votre échéance : 
+Tâche ajoutée avec succès.
+
+Identifiant : 2
+Titre : Réviser l'intra INF1763
+Priorité : Normale
+Échéance : Aucune
+Statut : À faire
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+7. Exporter vers Excel
+0. Quitter
+
+Votre choix : 
+AJOUTER UNE TÂCHE
+
+Titre : 
+Priorité : Basse, Normale ou Élevée
+Appuyez sur Entrée pour choisir Normale.
+Votre priorité : 
+Échéance au format AAAA-MM-JJ
+Appuyez sur Entrée pour ne pas préciser d'échéance.
+Votre échéance : 
+Tâche ajoutée avec succès.
+
+Identifiant : 3
+Titre : Corriger le bogue #17
+Priorité : Basse
+Échéance : 2026-11-28
+Statut : À faire
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+7. Exporter vers Excel
+0. Quitter
+
+Votre choix : 
+MARQUER UNE TÂCHE COMME TERMINÉE
+
+Identifiant de la tâche : La tâche « Corriger le bogue #17 » est maintenant terminée.
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+7. Exporter vers Excel
+0. Quitter
+
+Votre choix : 
+EXPORTER VERS EXCEL
+Appuyez sur Entrée pour utiliser exports\taches.xlsx.
+Nom du fichier : 2026-12-04T05:07:23.172020400Z main ERROR Log4j API could not find a logging provider.
+Export réussi : exports\taches.xlsx (3 tâche(s))
+
+TASKFLOW — Gestion des tâches
+
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder les données
+7. Exporter vers Excel
+0. Quitter
+
+Votre choix : 
+Fermeture de TaskFlow.
+Au revoir !

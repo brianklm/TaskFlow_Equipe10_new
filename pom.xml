@@ -36,11 +36,19 @@
             <version>1.6.8</version>
         </dependency>
 
-        <!-- C3 : export Excel (.xlsx) avec Apache POI -->
+               <!-- C3 : export Excel (.xlsx) avec Apache POI -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
             <version>5.5.1</version>
+        </dependency>
+
+        <!-- Issue 23 : tests de validation de l'export Excel -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.13.4</version>
+            <scope>test</scope>
         </dependency>
 
     </dependencies>

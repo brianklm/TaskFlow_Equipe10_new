@@ -36,6 +36,7 @@ public class ConsoleUI {
             try {
                 choixMenu = Integer.parseInt(saisieMenu);
             } catch (NumberFormatException e) {
+                logger.warn("Saisie invalide dans le menu principal");
                 System.out.println("Erreur : choix invalide.");
                 continue;
             }
@@ -78,6 +79,7 @@ public class ConsoleUI {
                     break;
 
                 default:
+                    logger.warn("Choix de menu principal invalide");
                     System.out.println("Erreur : choix invalide.");
             }
         }
@@ -522,12 +524,12 @@ public class ConsoleUI {
 
         } catch (IOException e) {
 
-            System.out.println(
-                    "Erreur : impossible d'écrire dans le fichier de données."
+                logger.error("Échec de la sauvegarde des données", e);
+                System.out.println(
+                        "Erreur : impossible d'écrire dans le fichier de données."
             );
-
             System.out.println(
-                    "Les modifications n'ont pas été sauvegardées."
+                "Les modifications n'ont pas été sauvegardées."
             );
         }
     }
@@ -641,9 +643,10 @@ public class ConsoleUI {
 
         if (tache == null) {
 
-            System.out.println(
-                    "Erreur : aucune tâche ne correspond à l'identifiant "
-                            + id + "."
+                logger.warn("Aucune tâche trouvée pour l'identifiant {}", id);
+                System.out.println(
+                        "Erreur : aucune tâche ne correspond à l'identifiant "
+                        + id + "."
             );
         }
 

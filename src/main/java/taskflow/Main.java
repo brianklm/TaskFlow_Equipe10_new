@@ -50,7 +50,7 @@ public class Main {
 
         } catch (IOException e) {
 
-                logger.error("Échec du chargement des données", e);
+                logger.info("Démarrage interrompu : échec du chargement des données");
 
                 System.out.println(
                         "\nErreur : le fichier de données est illisible ou mal formé."

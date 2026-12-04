@@ -1,10 +1,15 @@
 package taskflow;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.*;
 import java.time.LocalDate;
 import java.util.List;
 
 public class GestionFichier {
+
+    private static final Logger logger = LoggerFactory.getLogger(GestionFichier.class);
 
     private static final String FICHIER = "data/taches.txt";
 
@@ -40,6 +45,8 @@ public class GestionFichier {
                 throw new IOException("Erreur lors de l'écriture dans le fichier de données.");
             }
         }
+
+        logger.info("Sauvegarde des données terminée : {} tache(s)", taches.size());
     }
 
     public static GestionnaireTaches charger()
@@ -110,6 +117,8 @@ public class GestionFichier {
                 }
             }
         }
+
+        logger.info("Lecture du fichier terminée : {} tache(s)", gestionnaire.nombreTaches());
 
         return gestionnaire;
     }

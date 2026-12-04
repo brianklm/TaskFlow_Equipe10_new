@@ -1,0 +1,34 @@
+﻿=== Issue 23 – S8 JAR autonome – 2026-12-04 00:07:22 ===
+Java : openjdk version "25.0.1" 2025-10-21 LTS
+  [OK]    Construction Maven réussie (tests JUnit S1 à S7 au vert)
+JAR : taskflow-1.1.0-SNAPSHOT.jar (19.8 Mo)
+
+--- 2. Contenu du JAR ---
+  [OK]    Apache POI inclus dans le JAR
+  [OK]    Classe ExportExcel incluse
+JAR copié seul dans : C:\Users\Owner\AppData\Local\Temp\taskflow-jar-0338e4ce
+
+--- C1. Export nominal (3 tâches, nom par défaut) ---
+  [OK]    Message « Export réussi : exports\taches.xlsx (3 tâche(s)) »
+  [OK]    Dossier exports\ créé et fichier taches.xlsx présent
+  [OK]    Aucune erreur de dépendance (JAR autonome)
+  [ECHEC] Export journalisé au niveau INFO dans logs\taskflow.log (US-E1)
+
+--- C2. Liste vide ---
+  [OK]    Message « Export réussi : ... (0 tâche(s)) »
+  [OK]    Classeur créé malgré la liste vide
+
+--- C3. Chemin invalide ---
+  [OK]    Message clair « le dossier ... est introuvable »
+  [OK]    Aucun message de succès
+  [OK]    Aucune trace d'exception dans la console
+  [OK]    Application toujours utilisable (liste affichée, sortie normale)
+  [OK]    Aucun dossier ni fichier créé
+  [ECHEC] Échec journalisé au niveau ERROR dans logs\taskflow.log (US-E3)
+
+--- C4. Nom personnalisé (sans .xlsx, avec espaces et accents) ---
+  [OK]    Message avec le chemin réellement utilisé (.xlsx ajouté)
+  [OK]    Fichier « Rapport Équipe10 décembre.xlsx » créé
+
+=== Bilan S8 : 2 échec(s) ===
+Preuves : C:\Users\Owner\Desktop\PROJET GITHUB\TaskFlow_Equipe10_new\target\preuves-issue23

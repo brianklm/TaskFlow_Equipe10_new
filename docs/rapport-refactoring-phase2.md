@@ -9,7 +9,7 @@
 | R1  | Renommer les variables peu explicites | ConsoleUI.java |
 | R2 | Extraire des méthodes dans ConsoleUI | ConsoleUI.java |
 | R3 | Remplacer les valeurs magiques (booléen `terminee` → enum `Statut`) | Tache.java, Statut.java, GestionFichier.java, GestionnaireTaches.java, ConsoleUI.java |
-| R4 | Séparer interface, logique et fichiers | ___ |
+| R4 | Séparer interface, logique et fichiers | Main.java, ConsoleUI.java, GestionnaireTaches.java, GestionFichier.java, Tache.java |
 | R5  | Éliminer les duplications | ConsoleUI.java |
 | R6  | Supprimer le code mort ou simplifier | GestionnaireTaches.java |
 
@@ -30,8 +30,22 @@
 | texteDate | texteEcheance |
 | echeance | dateEcheance |
 
-**Résultat** : code plus lisible, surtout autour des menus et des saisies.
 
+**Avantages :**
+
+* Amélioration de la lisibilité du code.
+
+* Compréhension plus rapide du rôle des variables.
+
+* Facilitation de la maintenance et des modifications futures.
+
+**Tests effectués :**
+
+* Exécution des scénarios de tests existants.
+
+* Vérification de l'affichage des menus et des informations des tâches.
+
+* Vérification que le renommage n'a pas modifié le comportement de l'application
 
 
 ### R2 – Extraire des méthodes dans ConsoleUI (Issue #7)
@@ -41,6 +55,25 @@
 **Modification** : extraction de `demanderTitre()`, `demanderPriorite()` et
 `demanderEcheance()`.
 
+**Avantages :**
+
+* Réduction de la longueur de la méthode ajouterTache().
+
+* Meilleure organisation du code.
+
+* Réutilisation des traitements extraits.
+
+* Facilitation de la lecture et de la maintenance.
+
+**Tests effectués :**
+
+* Vérification de l'ajout d'une tâche avec un titre valide.
+
+* Vérification de la saisie d'une priorité et d'une échéance valide.
+
+* Vérification du traitement des saisies invalides.
+
+* Exécution des scénarios de tests de l'application.
 
 ### R3 – Remplacer les valeurs magiques (Issue #8)
 
@@ -48,6 +81,52 @@
 
 **Modification** : nouvelle énumération `Statut` (`A_FAIRE`, `TERMINEE`).
 Le constructeur de `Tache` reçoit un `Statut` au lieu d'un booléen.
+
+**Avantages :**
+
+* Utilisation de valeurs explicites grâce à l'énumération Statut.
+
+* Amélioration de la lisibilité du code.
+
+* Réduction des risques d'erreurs liés à l'utilisation de booléens.
+
+* Meilleure représentation des états possibles d'une tâche.
+
+**Tests effectués :**
+
+* Vérification de la création d'une tâche avec le statut A_FAIRE.
+
+* Vérification du passage au statut TERMINEE.
+
+* Vérification de la sauvegarde et du chargement des statuts.
+
+##  R4 - Séparer interface, logique et fichiers
+
+**Problème :** le mélange des responsabilités entre l'interface utilisateur, la logique métier et la gestion des fichiers, entraînant un fort couplage entre les classes
+**modificaitions :** les classes suivante ont été modifier pour  séparer les responsabilités : ``Main.java``, ``ConsoleUI.java``, ``GestionnaireTaches.java``, ``GestionFichier.java`` et ``Tache.java``
+
+**Avantages :**
+
+* Séparation claire des responsabilités entre les différentes classes.
+
+* Réduction du couplage entre l'interface utilisateur et la persistance.
+
+* Facilitation des tests et de la maintenance.
+
+* Possibilité de faire évoluer une partie de l'application sans modifier inutilement les autres.
+
+**Tests effectués :**
+
+* Vérification du démarrage de l'application.
+
+* Vérification du chargement des tâches.
+
+* Vérification de l'ajout, de la modification et de la suppression d'une échéance.
+
+* Vérification de la sauvegarde et du rechargement des données.
+
+* Vérification du comportement de l'application en cas de fichier absent ou illisible.
+
 
 
 
@@ -60,9 +139,15 @@ Le constructeur de `Tache` reçoit un `Statut` au lieu d'un booléen.
   elle n'existe pas.
 - `formaterEcheance(Tache tache)` : affichage de l'échéance.
 
-**À vérifier** : identifiant valide et inexistant, tâche sans échéance,
-définition, modification et retrait d'une échéance. Scénario de référence
-principal : `08_gerer_echeance.txt`.
+**Avantages :**
+
+* Réduction de la répétition du code.
+
+* Centralisation des traitements communs.
+
+* Facilitation des corrections et de la maintenance.
+
+* Uniformisation des messages d'erreur et de l'affichage des échéances.
 
 ### R6 – Supprimer le code mort ou simplifier (Issue #42)
 
@@ -87,12 +172,10 @@ La validation de la priorité est conservée, car elle reste nécessaire.
 ## 4. Problèmes rencontrés et résolution
 
 | Problème | Cause | Résolution |
-|----------|-------|------------|
-| `rejouer.sh` exécutait 8 scénarios au lieu de 9 | Référence 03 sans extension `.txt` | Renommage (PR #48) |
-| Accents remplacés par des carrés dans les différences | Encodage par défaut de Java sous Windows | Lancement avec `-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8` |
-| Scénarios en échec sur Windows avant tout refactoring | ___ (CRLF des références, ou autre) | Certains scénarios échouaient sous Windows avant même l'application des refactorings. | Problème de compatibilité lors de l'exécution du script de vérification sous Windows. | Correction de la configuration de vérification sous Windows, suivie d'une nouvelle exécution des neuf scénarios afin de confirmer leur bon fonctionnement |
-
-
+|---|---|---|
+| `rejouer.sh` exécutait 8 scénarios au lieu de 9. | La référence du scénario 03 ne comportait pas l'extension `.txt`. | Renommage du fichier pour ajouter l'extension `.txt` (PR #48). |
+| Accents remplacés par des carrés dans les différences. | Encodage par défaut de Java sous Windows. | Lancement de Java avec `-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8`. |
+| Certains scénarios échouaient sous Windows avant même l'application des refactorings. | Problème de compatibilité lié à l'environnement Windows, notamment à la gestion des fins de ligne (CRLF). | Adaptation de la configuration de vérification sous Windows, suivie d'une nouvelle exécution des neuf scénarios. |
 
 
 

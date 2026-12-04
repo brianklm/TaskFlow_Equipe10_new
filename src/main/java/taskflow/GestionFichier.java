@@ -35,10 +35,6 @@ public class GestionFichier {
                                 + tache.isTerminee()
                 );
             }
-
-            if (writer.checkError()) {
-                throw new IOException("Erreur lors de l'écriture dans le fichier de données.");
-            }
         }
     }
 

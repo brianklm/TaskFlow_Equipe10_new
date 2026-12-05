@@ -289,3 +289,23 @@ Environnement : macOS, Java 25, Maven Wrapper.
 | Licences et notices | 32 fichiers intégrés |
 
 Les résultats CI finaux, le clone neuf et les contrôles manuels complémentaires restent à confirmer.
+
+## Validation V3 — Clone neuf de la version 1.1.0
+
+Date : 4 décembre 2026.
+Commit testé : 32986a5.
+Environnement : macOS, Java 25 et Maven Wrapper.
+
+- Clonage depuis GitHub : réussi.
+- Compilation Maven : BUILD SUCCESS.
+- Tests JUnit : 10/10.
+- Non-régression : 9/9.
+- Exécution du JAR autonome : réussie.
+- Ajout et sauvegarde d'une tâche : réussis.
+- Export Excel : réussi.
+- Journalisation INFO : vérifiée.
+- Fichier de données corrompu : correctement détecté.
+- Préservation du fichier original : vérifiée avec cmp.
+- Absence du marqueur confidentiel dans les logs : vérifiée.
+
+La validation locale sur un clone neuf est réussie.

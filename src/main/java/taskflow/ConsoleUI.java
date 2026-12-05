@@ -3,6 +3,7 @@ package taskflow;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;
+import java.nio.file.InvalidPathException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -129,6 +130,8 @@ public class ConsoleUI {
 
         } catch (DateTimeParseException e) {
 
+            logger.warn("Échéance invalide lors de l'ajout d'une tâche");
+
             System.out.println(
                     "Erreur : date ou format invalide."
             );
@@ -163,6 +166,8 @@ public class ConsoleUI {
 
         if (titre.trim().isEmpty()) {
 
+            logger.warn("Tentative d'ajout d'une tâche sans titre");
+
             System.out.println(
                     "Erreur : le titre est obligatoire."
             );
@@ -192,6 +197,8 @@ public class ConsoleUI {
             return Priorite.depuisTexte(textePriorite);
 
         } catch (IllegalArgumentException e) {
+
+            logger.warn("Priorité invalide lors de l'ajout d'une tâche");
 
             System.out.println(
                     "Erreur : " + e.getMessage()
@@ -277,6 +284,8 @@ public class ConsoleUI {
 
         if (tache.isTerminee()) {
 
+            logger.warn("Tentative de terminer une tâche déjà terminée");
+
             System.out.println(
                     "La tâche " + id
                             + " est déjà terminée."
@@ -355,6 +364,8 @@ public class ConsoleUI {
             );
 
         } catch (IllegalArgumentException e) {
+
+            logger.warn("Priorité invalide lors d'une modification");
 
             System.out.println(
                     "Erreur : la priorité doit être Basse, Normale ou Élevée."
@@ -446,6 +457,8 @@ public class ConsoleUI {
 
             default:
 
+                logger.warn("Choix invalide dans le menu des échéances");
+
                 System.out.println(
                         "Erreur : choix invalide."
                 );
@@ -482,6 +495,8 @@ public class ConsoleUI {
 
         } catch (DateTimeParseException e) {
 
+            logger.warn("Date invalide lors de la modification d'une échéance");
+
             System.out.println(
                     "Erreur : « "
                             + texteEcheance
@@ -514,7 +529,10 @@ public class ConsoleUI {
                     gestionnaire.getTaches()
             );
 
-            logger.info("Sauvegarde des données réussies : {} tâche(s)", gestionnaire.nombreTaches());
+            logger.info(
+                    "Sauvegarde des données réussies : {} tâche(s)",
+                    gestionnaire.nombreTaches()
+            );
 
             System.out.println(
                     "\nSauvegarde réussie : "
@@ -524,15 +542,18 @@ public class ConsoleUI {
 
         } catch (IOException e) {
 
-                logger.error("Échec de la sauvegarde des données", e);
-                System.out.println(
-                        "Erreur : impossible d'écrire dans le fichier de données."
-            );
+            logger.error("Échec de la sauvegarde des données");
+
             System.out.println(
-                "Les modifications n'ont pas été sauvegardées."
+                    "Erreur : impossible d'écrire dans le fichier de données."
+            );
+
+            System.out.println(
+                    "Les modifications n'ont pas été sauvegardées."
             );
         }
     }
+
     // ==============================
     // EXPORT EXCEL (C3)
     // ==============================
@@ -548,6 +569,8 @@ public class ConsoleUI {
             demanderNomEtExporter();
 
         } catch (NoClassDefFoundError e) {
+
+            logger.error("Échec de l'export Excel : dépendance indisponible");
 
             // Lancement avec le JAR simple : Apache POI absent du classpath.
             System.out.println(
@@ -571,9 +594,28 @@ public class ConsoleUI {
                 "Nom du fichier : "
         );
 
-        Path fichier = ExportExcel.cheminDepuisSaisie(
-                scanner.nextLine()
-        );
+        Path fichier;
+
+        try {
+
+            fichier = ExportExcel.cheminDepuisSaisie(
+                    scanner.nextLine()
+            );
+
+        } catch (InvalidPathException e) {
+
+            logger.error("Échec de l'export Excel : chemin invalide");
+
+            System.out.println(
+                    "Erreur : le chemin du fichier est invalide."
+            );
+
+            System.out.println(
+                    "Vérifiez le chemin saisi. Aucun fichier n'a été créé."
+            );
+
+            return;
+        }
 
         try {
 
@@ -582,12 +624,18 @@ public class ConsoleUI {
                     fichier
             );
 
+            // A1 : journalisation d'un export réussi
+            logger.info("Export Excel réussi : {} tâche(s)", nombre);
+
             System.out.println(
                     "Export réussi : " + fichier
                             + " (" + nombre + " tâche(s))"
             );
 
         } catch (NoSuchFileException e) {
+
+            // A2 : journalisation d'un dossier introuvable
+            logger.error("Échec de l'export Excel : dossier introuvable");
 
             System.out.println(
                     "Erreur : le dossier de « " + fichier
@@ -600,6 +648,9 @@ public class ConsoleUI {
 
         } catch (IOException e) {
 
+            // A2 : journalisation d'une erreur d'écriture
+            logger.error("Échec de l'export Excel : erreur d'écriture");
+
             System.out.println(
                     "Erreur : impossible d'écrire le fichier « "
                             + fichier + " »."
@@ -610,6 +661,7 @@ public class ConsoleUI {
             );
         }
     }
+
     // ==============================
     // UTILITAIRES
     // ==============================
@@ -628,6 +680,8 @@ public class ConsoleUI {
 
         } catch (NumberFormatException e) {
 
+            logger.warn("Identifiant de tâche non numérique");
+
             System.out.println(
                     "Erreur : l'identifiant doit être un nombre."
             );
@@ -643,10 +697,11 @@ public class ConsoleUI {
 
         if (tache == null) {
 
-                logger.warn("Aucune tâche trouvée pour l'identifiant {}", id);
-                System.out.println(
-                        "Erreur : aucune tâche ne correspond à l'identifiant "
-                        + id + "."
+            logger.warn("Aucune tâche trouvée pour l'identifiant {}", id);
+
+            System.out.println(
+                    "Erreur : aucune tâche ne correspond à l'identifiant "
+                            + id + "."
             );
         }
 

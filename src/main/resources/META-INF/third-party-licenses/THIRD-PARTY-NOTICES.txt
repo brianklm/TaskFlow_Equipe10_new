@@ -1,0 +1,31 @@
+TaskFlow - Equipe 10
+INF1763 - Mini-projet 2
+
+Les bibliotheques tierces conservent leurs licences respectives.
+
+Logback Classic et Logback Core 1.6.8
+Copyright (C) 1999-2026, QOS.ch. All rights reserved.
+Double licence EPL-2.0 ou LGPL-2.1-only.
+Option retenue pour cette distribution : EPL-2.0.
+
+Sources correspondantes :
+https://repo.maven.apache.org/maven2/ch/qos/logback/logback-classic/1.6.8/logback-classic-1.6.8-sources.jar
+https://repo.maven.apache.org/maven2/ch/qos/logback/logback-core/1.6.8/logback-core-1.6.8-sources.jar
+
+Projet officiel :
+https://github.com/qos-ch/logback
+
+SparseBitSet 1.3
+Licence declaree dans le POM : Apache License 2.0.
+Travaux de Paladin Software International, Incorporated,
+bases sur des travaux anterieurs pour et par Sun Microsystems, Inc.
+https://github.com/brettwooldridge/SparseBitSet
+
+CurvesAPI 1.08
+Copyright (c) 2005, Graph Builder.
+Licence BSD 3-Clause.
+https://github.com/virtuald/curvesapi
+
+Les documents LICENSE, NOTICE et DEPENDENCIES recuperes
+des autres bibliotheques sont conserves dans leurs
+repertoires respectifs.

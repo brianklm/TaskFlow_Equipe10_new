@@ -23,7 +23,7 @@ public class Main {
             gestionnaire =
                     GestionFichier.charger();
 
-                    logger.info("Chargement des données terminé : {} tache(s)", gestionnaire.nombreTaches());
+                    logger.info("Chargement des données terminé : {} tâche(s)", gestionnaire.nombreTaches());
 
             if (gestionnaire.nombreTaches() == 0) {
 
@@ -50,7 +50,7 @@ public class Main {
 
         } catch (IOException e) {
 
-                logger.error("Échec du chargement des données", e);
+                logger.error("Échec du chargement des données");
 
                 System.out.println(
                         "\nErreur : le fichier de données est illisible ou mal formé."

@@ -295,7 +295,33 @@ Attribuer une responsabilité principale à chaque classe.
 - Sauvegarde et rechargement.
 - Traitement des erreurs de lecture.
 
-La référence exacte du commit et de la Pull Request R4 reste à confirmer dans l'historique Git.
+Le refactoring R4 a été complété le 4 décembre 2026 par Brian Kelome.
+
+- Issue : #40.
+- Branche : refactor/R4-separation-responsabilites.
+- Commit : ff3301a.
+- Pull Request : #86.
+- Commit de fusion : 04edced.
+- Branche de destination : release/v1.1.0.
+
+La correction transfère les affichages de démarrage de Main.java vers ConsoleUI.java. Main conserve l'initialisation, le chargement et la journalisation technique.
+
+Trois méthodes ont été introduites dans ConsoleUI :
+
+- afficherBienvenue()
+- afficherResultatChargement(int nombre)
+- afficherErreurChargement()
+
+Avant le refactoring, Main utilisait directement System.out.println. Après le refactoring, Main délègue ces affichages à ConsoleUI.
+
+Validation sur macOS le 4 décembre 2026 :
+
+- Compilation Maven : BUILD SUCCESS.
+- Tests JUnit : 10/10.
+- Scénarios de non-régression : 9/9.
+- Aucun appel System.out dans Main.java.
+
+La séparation des responsabilités existait déjà partiellement dans v1.0.0. Cette correction complète cette architecture sans modifier les sorties couvertes par les tests.
 
 ### R5 — Éliminer les duplications
 
@@ -532,7 +558,7 @@ La résolution des problèmes de compatibilité a permis d'améliorer la reprodu
 | R1          | #37   | #44          | 126381e      |
 | R2          | #38   | #47          | 805d567      |
 | R3          | #39   | #43          | 52a6f09      |
-| R4          | #40   | À confirmer | À confirmer |
+| R4 | #40 | ff3301a | #86 |
 | R5          | #41   | #46          | 26682e4      |
 | R6          | #42   | #45          | a3019f3      |
 

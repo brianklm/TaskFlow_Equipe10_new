@@ -22,6 +22,40 @@ public class ConsoleUI {
         this.scanner = new Scanner(System.in);
     }
 
+
+    public static void afficherBienvenue() {
+        System.out.println("TASKFLOW — Gestion des tâches");
+    }
+
+    public static void afficherResultatChargement(int nombre) {
+        if (nombre == 0) {
+            System.out.println(
+                    "\nAucun fichier de données trouvé "
+                    + "ou aucune tâche enregistrée."
+            );
+            System.out.println(
+                    "L'application démarre avec une liste vide."
+            );
+        } else {
+            System.out.println(
+                    "\nChargement du fichier de données..."
+            );
+            System.out.println(
+                    nombre + " tâches chargées avec succès."
+            );
+        }
+    }
+
+    public static void afficherErreurChargement() {
+        System.out.println(
+                "\nErreur : le fichier de données est illisible ou mal formé."
+        );
+        System.out.println(
+                "Démarrage interrompu. "
+                + "Le fichier n'a pas été modifié."
+        );
+    }
+
     public void demarrer() {
 
         int choixMenu = -1;

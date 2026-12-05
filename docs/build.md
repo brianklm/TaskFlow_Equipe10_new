@@ -6,7 +6,7 @@
 - Maven : 3.10.2
 - Maven Wrapper : 3.3.4
 - Encodage : UTF-8
-- Version du projet : 1.1.0-SNAPSHOT
+- Version du projet : 1.1.0
 
 ## 2. Configuration du pom.xml
 
@@ -198,7 +198,7 @@ L'exportation Excel fonctionne malgré ce message.
 
 ### Bridge Log4j vers SLF4J
 
-La tâche C2 prévoit l'intégration de log4j-to-slf4j pour rediriger les événements Log4j vers SLF4J et Logback.
+La tâche C2 a permis l'intégration de log4j-to-slf4j pour rediriger les événements Log4j vers SLF4J et Logback.
 
 L'architecture attendue est :
 
@@ -224,7 +224,7 @@ Logback doit rester l'unique fournisseur SLF4J.
 
 Le bridge inverse log4j-slf4j2-impl ne doit pas être ajouté simultanément, afin d'éviter une boucle de redirection.
 
-L'intégration de C2 reste à confirmer avant la livraison.
+C2 a été intégré dans le commit 9ab6432 avec log4j-to-slf4j 2.24.3.
 
 ## 9. Génération du JAR autonome
 
@@ -264,8 +264,8 @@ Windows PowerShell :
 
 | Fichier                              | Description  | Taille approximative |
 | ------------------------------------ | ------------ | -------------------- |
-| taskflow-1.1.0-SNAPSHOT.jar          | JAR autonome | 20 Mo                |
-| original-taskflow-1.1.0-SNAPSHOT.jar | JAR standard | 21 Ko                |
+| taskflow-1.1.0.jar          | JAR autonome | 20 Mo                |
+| original-taskflow-1.1.0.jar | JAR standard | 21 Ko                |
 
 Les deux fichiers sont générés dans target/.
 
@@ -288,7 +288,7 @@ Les licences et notices des bibliothèques doivent cependant être vérifiées a
 Depuis la racine du projet :
 
 ```bash
-java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+java -jar target/taskflow-1.1.0.jar
 ```
 
 Le JAR autonome contient les dépendances nécessaires.
@@ -369,11 +369,11 @@ Le JAR autonome doit fonctionner dans un répertoire indépendant du dépôt Git
 
 TEST_JAR="$(mktemp -d)"
 
-cp target/taskflow-1.1.0-SNAPSHOT.jar "$TEST_JAR/"
+cp target/taskflow-1.1.0.jar "$TEST_JAR/"
 
 (
     cd "$TEST_JAR"
-    java -jar taskflow-1.1.0-SNAPSHOT.jar
+    java -jar taskflow-1.1.0.jar
 )
 ```
 
@@ -386,11 +386,11 @@ $TestJar = Join-Path $env:TEMP ("taskflow-" + [guid]::NewGuid())
 
 New-Item -ItemType Directory -Path $TestJar
 
-Copy-Item target/taskflow-1.1.0-SNAPSHOT.jar $TestJar
+Copy-Item target/taskflow-1.1.0.jar $TestJar
 
 Push-Location $TestJar
 
-java -jar taskflow-1.1.0-SNAPSHOT.jar
+java -jar taskflow-1.1.0.jar
 
 Pop-Location
 ```
@@ -502,3 +502,16 @@ La migration vers Maven standardise la compilation et facilite la gestion des d�
 SLF4J et Logback permettent la journalisation. Apache POI permet l'exportation des tâches vers Excel. Maven Shade permet de générer un JAR autonome.
 
 Les tests de non-régression permettent de vérifier la conservation des fonctionnalités existantes et de préparer la livraison finale du mini-projet 2.
+
+
+## Actualisation finale — 4 décembre 2026
+
+- Bridge log4j-to-slf4j 2.24.3 intégré.
+- Redirection des événements Log4j vers SLF4J et Logback.
+- Aucun avertissement de fournisseur Log4j observé lors des derniers tests.
+- 32 fichiers de licences et notices intégrés dans META-INF/third-party-licenses/.
+- Les avertissements de ressources dupliquées de Maven Shade subsistent.
+- La conformité juridique complète des licences reste à examiner.
+- Compilation Maven réussie.
+- Tests JUnit : 10/10.
+- Non-régression : 9/9.

@@ -93,3 +93,19 @@ Dates limites (S4) : 2026-12-12, aucune échéance, 2028-02-29 (année bissextil
 
 **S6 – Chemin invalide**
 ![S6 – Chemin invalide](preuves-issue23/12_S6_chemin_invalide.png)
+
+## Suivi des corrections — 4 décembre 2026
+
+Les anomalies identifiées dans le rapport initial ont été traitées.
+
+| Anomalie | Correction | Commit |
+|---|---|---|
+| A1 | Journalisation INFO après export réussi | 5c45e52 |
+| A2 | Journalisation ERROR après échec | 5c45e52 |
+| C2 | Bridge Log4j vers SLF4J | 9ab6432 |
+
+Les tests locaux ont confirmé la journalisation des exports réussis et des erreurs de chemin ou d'écriture.
+
+Après R4, les 10 tests JUnit et les 9 scénarios de non-régression réussissent.
+
+Les observations historiques du rapport initial sont conservées.

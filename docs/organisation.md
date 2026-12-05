@@ -26,7 +26,7 @@ Le mini-projet 2 poursuit le développement de TaskFlow, application Java de ges
   Agoua Sopie Doryne Marie-Noëlle   Suivi des itérations et rétrospectives   Diagnostic, R4 prévu, journalisation WARN/ERROR, rapport de refactoring
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Les responsabilités indiquent la répartition du travail, et non une certification de chaque contribution. Les issues, commits et Pull Requests constituent les preuves de réalisation. La réalisation de R4 reste à confirmer.
+Les responsabilités indiquent la répartition du travail, et non une certification de chaque contribution. Les issues, commits et Pull Requests constituent les preuves de réalisation. R4 a été complété par Brian Kelome dans la PR #86.
 
 ## 3. Planification en cinq phases
 
@@ -69,7 +69,7 @@ La numérotation ci-dessous est celle du planning interne ; elle ne correspond p
 
   8                 R3 --- Valeurs magiques                 Karim                                PR 43 intégrée
 
-  9                 R4 --- Séparation des responsabilités   Doryne                               Preuve à confirmer
+  9                 R4 --- Séparation des responsabilités   Doryne                               Complété par Brian, PR #86
 
   10                R5 --- Duplications                     Brian                                PR 46 intégrée
 
@@ -85,7 +85,7 @@ La numérotation ci-dessous est celle du planning interne ; elle ne correspond p
 
   16                C1b --- WARN et ERROR                   Doryne                               Présence constatée, couverture à compléter
 
-  17                C2 --- Pont Log4j vers SLF4J            Doryne (prévu)                       Non résolu
+  17                C2 --- Pont Log4j vers SLF4J            Doryne (prévu)                       Corrigé par Brian, commit 9ab6432
 
   18                C3 --- Export Excel                     Karim                                Intégré
 
@@ -196,12 +196,12 @@ Vérifier les critères d'acceptation, la compilation, les tests, les chemins de
   Organisation                organisation.md
   Validation Excel            [Rapport V2](RAPPORT_VALIDATION_ISSUE23.md)
   Scripts et références       [verification/](../verification/)
-  JAR                         `target/taskflow-1.1.0-SNAPSHOT.jar` (construction actuelle)
+  JAR                         `target/taskflow-1.1.0.jar` (construction actuelle)
 
 ## 11. Conditions de livraison finale
 
 -   [ ] Confirmer R4 et les contributions exigées de chaque membre.
--   [ ] Corriger ou traiter les anomalies de journalisation et le pont Log4j.
+-   [x] Corriger ou traiter les anomalies de journalisation et le pont Log4j.
 -   [ ] Vérifier les licences du JAR distribué.
 -   [ ] Valider depuis un clone propre et confirmer les résultats CI.
 -   [ ] Relire et intégrer DOC3, actualiser les liens README.
@@ -212,3 +212,17 @@ Vérifier les critères d'acceptation, la compilation, les tests, les chemins de
 ## 12. Conclusion
 
 L'équipe a intégré les principales évolutions de TaskFlow et dispose de résultats fonctionnels positifs. La livraison définitive reste conditionnée par les vérifications et corrections indiquées ci-dessus. La documentation doit être actualisée après la validation du commit final.
+
+
+## Complément de livraison finale
+
+Brian Kelome a assuré les corrections finales :
+
+- C2 : commit 9ab6432.
+- Journalisation et export : commit 5c45e52.
+- Licences et notices : commit 5586fb1.
+- Confidentialité : commit 01bf5d3.
+- R4 : commit ff3301a, PR #86.
+- Fusion R4 : commit 04edced.
+
+Les contributions initialement prévues sont distinguées des réalisations effectivement constatées.

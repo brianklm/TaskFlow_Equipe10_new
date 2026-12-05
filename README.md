@@ -4,7 +4,7 @@ Application Java en console pour gérer une liste de tâches (priorité, échéa
 
 **Cours :** INF1763 — Mini-projet 2 — Automne 2026
 **Équipe :** n° 10 — Université du Québec en Outaouais
-**Version :** 1.1.0-SNAPSHOT
+**Version :** 1.1.0
 
 ## Équipe
 
@@ -74,7 +74,7 @@ cd TaskFlow_Equipe10_new
 ```bash
 ./mvnw -version
 ./mvnw clean package
-java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+java -jar target/taskflow-1.1.0.jar
 ```
 
 ### Windows (PowerShell)
@@ -82,7 +82,7 @@ java -jar target/taskflow-1.1.0-SNAPSHOT.jar
 ```powershell
 .\mvnw.cmd -version
 .\mvnw.cmd clean package
-java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+java -jar target/taskflow-1.1.0.jar
 ```
 
 Exécuter les commandes depuis la racine du projet.
@@ -95,15 +95,15 @@ Après compilation, deux fichiers sont disponibles dans le dossier `target/` :
 
 | Fichier                                  | Description                             |
 | ---------------------------------------- | --------------------------------------- |
-| `taskflow-1.1.0-SNAPSHOT.jar`          | JAR autonome contenant les dépendances |
-| `original-taskflow-1.1.0-SNAPSHOT.jar` | JAR standard sans les dépendances      |
+| `taskflow-1.1.0.jar`          | JAR autonome contenant les dépendances |
+| `original-taskflow-1.1.0.jar` | JAR standard sans les dépendances      |
 
-Le fichier destiné à la distribution est `taskflow-1.1.0-SNAPSHOT.jar`.
+Le fichier destiné à la distribution est `taskflow-1.1.0.jar`.
 
 Ce fichier peut être copié dans un autre répertoire et exécuté directement :
 
 ```bash
-java -jar taskflow-1.1.0-SNAPSHOT.jar
+java -jar taskflow-1.1.0.jar
 ```
 
 Java 25 doit être installé sur la machine. Aucune installation de Maven ni configuration manuelle du classpath n'est nécessaire pour exécuter le JAR autonome.
@@ -253,14 +253,14 @@ Windows (PowerShell) :
 
 ```powershell
 .\mvnw.cmd clean package
-java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+java -jar target/taskflow-1.1.0.jar
 ```
 
 macOS et Linux :
 
 ```bash
 ./mvnw clean package
-java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+java -jar target/taskflow-1.1.0.jar
 ```
 
 Aucune configuration manuelle du classpath n'est nécessaire.
@@ -463,3 +463,15 @@ Une nouvelle validation complète doit être effectuée avant la publication de 
 
 - [Organisation du mini-projet 2](docs/organisation.md)
 - [Stratégie et résultats de vérification](docs/verification.md)
+
+
+### Validation de la livraison
+
+- Compilation Maven réussie.
+- 10 tests JUnit réussis.
+- 9 scénarios de non-régression réussis.
+- Bridge Log4j vers SLF4J intégré.
+- Six refactorings documentés.
+- Licences et notices intégrées au JAR.
+
+Consulter les rapports de compilation, de refactoring et de vérification dans docs/.

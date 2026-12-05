@@ -558,7 +558,7 @@ La résolution des problèmes de compatibilité a permis d'améliorer la reprodu
 | R1          | #37   | #44          | 126381e      |
 | R2          | #38   | #47          | 805d567      |
 | R3          | #39   | #43          | 52a6f09      |
-| R4 | #40 | ff3301a | #86 |
+| R4 | #40 | #86 | ff3301a |
 | R5          | #41   | #46          | 26682e4      |
 | R6          | #42   | #45          | a3019f3      |
 

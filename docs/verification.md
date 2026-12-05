@@ -49,7 +49,7 @@ java -version
 
 ``` bash
 ./mvnw clean package
-java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+java -jar target/taskflow-1.1.0.jar
 ```
 
 Les commandes utilisent la version SNAPSHOT actuelle ; le nom du JAR devra être adapté après la publication de v1.1.0.
@@ -167,16 +167,16 @@ Les logs sont destinés au fichier `logs/taskflow.log`. Les niveaux INFO, WARN e
 
   Sortie console conforme aux références               9/9 le 4 décembre
 
-  INFO après export réussi                             Anomalie A1 signalée, correction non constatée
+  INFO après export réussi                             Corrigée, commit 5c45e52
 
-  ERROR après export échoué                            Anomalie A2 signalée, correction non constatée
+  ERROR après export échoué                            Corrigée, commit 5c45e52
 
-  Pont Log4j vers SLF4J                                Absent du POM lors du contrôle
+  Pont Log4j vers SLF4J                                Intégré, commit 9ab6432
 
   Absence de données personnelles dans tous les logs   Contrôle final à réaliser
   -----------------------------------------------------------------------------------------------------
 
-Le message `Log4j API could not find a logging provider` est encore apparu pendant les tests du 4 décembre. Il n'a pas empêché leur réussite, mais doit être traité avant la livraison. Le pont `log4j-to-slf4j` doit être compatible avec la version de `log4j-api` et ne pas introduire de boucle de journalisation.
+Le message Log4j observé lors des premiers tests a été traité par le bridge log4j-to-slf4j. Il n'apparaît plus dans les derniers résultats locaux.
 
 ## 10. JAR autonome et dépendances
 
@@ -190,7 +190,7 @@ Les avertissements de ressources dupliquées concernent `META-INF/MANIFEST.MF`, 
 
 ## 11. Refactoring
 
-Les refactorings doivent préserver le comportement observable. Les 9 scénarios réussis confirment l'absence de différence détectée par la suite de régression. Ils ne constituent pas une preuve de réalisation de chaque refactoring. Consulter [le rapport de refactoring](refactoring.md) ; la preuve de R4 reste à confirmer.
+Les refactorings doivent préserver le comportement observable. Les 9 scénarios réussis confirment l'absence de différence détectée par la suite de régression. Ils ne constituent pas une preuve de réalisation de chaque refactoring. Consulter [le rapport de refactoring](refactoring.md) ; R4 est documenté dans la PR #86.
 
 ## 12. Intégration continue et clone propre
 
@@ -220,9 +220,9 @@ Copier ensuite le JAR dans un autre dossier temporaire, le lancer seul, ajouter 
   -----------------------------------------------------------------------------------------------------------------
   ID                      Description                                     État
   ----------------------- ----------------------------------------------- -----------------------------------------
-  A1                      INFO absent après export réussi                 Correction à vérifier
+  A1                      INFO absent après export réussi                 Correction testée le 4 décembre 2026
 
-  A2                      ERROR absent après export échoué                Correction à vérifier
+  A2                      ERROR absent après export échoué                Correction testée le 4 décembre 2026
 
   C2                      Fournisseur Log4j absent                        Confirmé le 4 décembre
 
@@ -267,3 +267,25 @@ Les anciens risques MP1 liés aux chemins des sources et aux fichiers Java vides
 ## 16. Conclusion
 
 Les résultats disponibles établissent une base fonctionnelle stable : 9/9 scénarios de non-régression, 10/10 tests JUnit et 8/8 scénarios Excel selon les périmètres et dates indiqués. La construction Maven réussit. La version finale ne doit cependant être déclarée entièrement validée qu'après traitement des points ouverts et vérification du commit de livraison.
+
+
+## Validation complémentaire de la livraison
+
+Date : 4 décembre 2026.
+Environnement : macOS, Java 25, Maven Wrapper.
+
+| Contrôle | Résultat |
+|---|---|
+| Compilation Maven après R4 | BUILD SUCCESS |
+| Tests JUnit | 10/10 |
+| Scénarios de non-régression | 9/9 |
+| Export Excel autonome avant R4 | Réussi |
+| Journalisation INFO, WARN et ERROR | Vérifiée sur les cas testés |
+| Confidentialité des erreurs de chargement avant R4 | Vérifiée |
+| Correction A1 | Réussie |
+| Correction A2 | Réussie |
+| Bridge Log4j | Intégré |
+| R4 | PR #86 fusionnée dans release/v1.1.0 |
+| Licences et notices | 32 fichiers intégrés |
+
+Les résultats CI finaux, le clone neuf et les contrôles manuels complémentaires restent à confirmer.

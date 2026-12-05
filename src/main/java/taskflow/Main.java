@@ -6,68 +6,36 @@ import java.io.IOException;
 
 public class Main {
 
-    private static final Logger logger = LoggerFactory.getLogger(Main.class);
+    private static final Logger logger =
+            LoggerFactory.getLogger(Main.class);
 
     public static void main(String[] args) {
 
         logger.info("Démarrage de TaskFlow");
 
-        System.out.println(
-                "TASKFLOW — Gestion des tâches"
-        );
+        ConsoleUI.afficherBienvenue();
 
         GestionnaireTaches gestionnaire;
 
         try {
+            gestionnaire = GestionFichier.charger();
 
-            gestionnaire =
-                    GestionFichier.charger();
+            logger.info(
+                    "Chargement des données terminé : {} tâche(s)",
+                    gestionnaire.nombreTaches()
+            );
 
-                    logger.info("Chargement des données terminé : {} tâche(s)", gestionnaire.nombreTaches());
-
-            if (gestionnaire.nombreTaches() == 0) {
-
-                System.out.println(
-                        "\nAucun fichier de données trouvé "
-                        + "ou aucune tâche enregistrée."
-                );
-
-                System.out.println(
-                        "L'application démarre avec une liste vide."
-                );
-
-            } else {
-
-                System.out.println(
-                        "\nChargement du fichier de données..."
-                );
-
-                System.out.println(
-                        gestionnaire.nombreTaches()
-                                + " tâches chargées avec succès."
-                );
-            }
+            ConsoleUI.afficherResultatChargement(
+                    gestionnaire.nombreTaches()
+            );
 
         } catch (IOException e) {
-
-                logger.error("Échec du chargement des données");
-
-                System.out.println(
-                        "\nErreur : le fichier de données est illisible ou mal formé."
-                );
-
-                System.out.println(
-                        "Démarrage interrompu. "
-                        + "Le fichier n'a pas été modifié."
-                );
-                
-                return;
+            logger.error("Échec du chargement des données");
+            ConsoleUI.afficherErreurChargement();
+            return;
         }
-        
-        ConsoleUI console =
 
-                new ConsoleUI(gestionnaire);
-
+        ConsoleUI console = new ConsoleUI(gestionnaire);
         console.demarrer();
     }
 }

@@ -46,7 +46,7 @@ public class GestionFichier {
             }
         }
 
-        logger.info("Sauvegarde des données terminée : {} tache(s)", taches.size());
+        logger.info("Sauvegarde des données terminée : {} tâche(s)", taches.size());
     }
 
     public static GestionnaireTaches charger()
@@ -118,7 +118,7 @@ public class GestionFichier {
             }
         }
 
-        logger.info("Lecture du fichier terminée : {} tache(s)", gestionnaire.nombreTaches());
+        logger.info("Lecture du fichier terminée : {} tâche(s)", gestionnaire.nombreTaches());
 
         return gestionnaire;
     }

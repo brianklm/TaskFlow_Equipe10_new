@@ -23,7 +23,7 @@ public class Main {
             gestionnaire =
                     GestionFichier.charger();
 
-                    logger.info("Chargement des données terminé : {} tache(s)", gestionnaire.nombreTaches());
+                    logger.info("Chargement des données terminé : {} tâche(s)", gestionnaire.nombreTaches());
 
             if (gestionnaire.nombreTaches() == 0) {
 

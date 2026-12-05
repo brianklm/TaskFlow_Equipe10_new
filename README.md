@@ -458,3 +458,8 @@ Une nouvelle validation complète doit être effectuée avant la publication de 
 - [Rapport de refactoring](docs/rapport-refactoring-phase2.md)
 - [Documentation des vérifications](verification/README.md)
 - [Exemple d&#39;export Excel](docs/demo/export_demo.xlsx)
+
+### Organisation et vérification
+
+- [Organisation du mini-projet 2](docs/organisation.md)
+- [Stratégie et résultats de vérification](docs/verification.md)

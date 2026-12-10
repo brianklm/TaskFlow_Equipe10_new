@@ -1,0 +1,14 @@
+services:
+  taskflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: taskflow:1.2.0
+    stdin_open: true
+    tty: true
+    volumes:
+      - taskflow-data:/app/data
+      - ./exports:/app/exports
+
+volumes:
+  taskflow-data:

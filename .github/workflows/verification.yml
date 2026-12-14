@@ -36,6 +36,10 @@ jobs:
       - name: Verification Java
         run: java -version
 
+      - name: Compilation et tests Maven
+        if: runner.os == 'Linux'
+        run: ./mvnw -B verify
+
       - name: Tests Linux
         if: runner.os == 'Linux'
         shell: bash

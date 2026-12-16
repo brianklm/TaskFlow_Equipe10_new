@@ -21,3 +21,7 @@ exports/
 
 # Variables d'environnement et secrets
 .env
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example

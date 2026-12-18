@@ -1,5 +1,14 @@
 ﻿$ErrorActionPreference = "Stop"
 
+# Configuration isolee des tests de regression
+$env:APP_ENV = "test"
+$env:TASKFLOW_DONNEES = "data/taches.txt"
+$env:TASKFLOW_EXPORTS = "exports"
+
+if ([string]::IsNullOrWhiteSpace($env:RAPPORTS_CLE)) {
+    throw "RAPPORTS_CLE doit etre fournie."
+}
+
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path

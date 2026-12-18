@@ -38,9 +38,14 @@ public final class ExportExcel {
      * saisie vide → fichier par défaut ; extension .xlsx ajoutée si absente.
      */
     public static Path cheminDepuisSaisie(String saisie) {
+        return cheminDepuisSaisie(saisie, FICHIER_PAR_DEFAUT);
+    }
+
+    public static Path cheminDepuisSaisie(
+            String saisie, Path fichierParDefaut) {
 
         if (saisie == null || saisie.trim().isEmpty()) {
-            return FICHIER_PAR_DEFAUT;
+            return fichierParDefaut;
         }
 
         String nom = saisie.trim();
@@ -60,11 +65,20 @@ public final class ExportExcel {
      * @throws NoSuchFileException si le dossier visé n'existe pas
      * @throws IOException si le fichier ne peut pas être écrit (par exemple ouvert dans Excel)
      */
-    public static int exporter(List<Tache> taches, Path fichier) throws IOException {
+    public static int exporter(List<Tache> taches, Path fichier)
+            throws IOException {
+        return exporter(taches, fichier, FICHIER_PAR_DEFAUT);
+    }
+
+    public static int exporter(
+            List<Tache> taches,
+            Path fichier,
+            Path fichierParDefaut
+    ) throws IOException {
 
         Path dossier = fichier.toAbsolutePath().getParent();
 
-        if (fichier.equals(FICHIER_PAR_DEFAUT)) {
+        if (fichier.equals(fichierParDefaut)) {
             Files.createDirectories(dossier);
         } else if (dossier != null && !Files.isDirectory(dossier)) {
             throw new NoSuchFileException(dossier.toString());

@@ -1,4 +1,4 @@
-name: Verification multiplateforme
+name: Verification et publication TaskFlow
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  verification:
+  build:
     name: Tests - ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
@@ -60,7 +60,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: taskflow-jar
-          path: target/*.jar
+          path: target/taskflow-1.2.0-SNAPSHOT.jar
           if-no-files-found: error
 
       - name: Archiver le rapport JaCoCo
@@ -69,4 +69,48 @@ jobs:
         with:
           name: jacoco-report
           path: target/site/jacoco/
-          if-no-files-found: warn 
+          if-no-files-found: warn
+
+  publier:
+    name: Publier l'image Docker sur GHCR
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Telecharger le JAR genere par build
+        uses: actions/download-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target/
+
+      - name: Definir le nom de l'image
+        id: image
+        run: |
+          echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/taskflow" >> "$GITHUB_OUTPUT"
+
+      - name: Connexion a GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construire et publier l'image Docker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ${{ steps.image.outputs.name }}:1.2.0
+            ${{ steps.image.outputs.name }}:latest
+            ${{ steps.image.outputs.name }}:run-${{ github.run_number }}
+            ${{ steps.image.outputs.name }}:sha-${{ github.sha }}

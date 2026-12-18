@@ -68,6 +68,13 @@ public class Tache {
         return statut.toString();                                     // R3 : "À faire" ou "Terminée"
     }
 
+
+    public boolean estEnRetard(LocalDate dateReference) {
+        return !isTerminee()
+                && echeance != null
+                && echeance.isBefore(dateReference);
+    }
+
     @Override
     public String toString() {
 

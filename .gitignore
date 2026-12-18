@@ -18,3 +18,8 @@ logs/
 
 # Exports Excel générés par l'application (C3)
 exports/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example

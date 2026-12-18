@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
+# Configuration isolee des tests de regression
+export APP_ENV=test
+export TASKFLOW_DONNEES=data/taches.txt
+export TASKFLOW_EXPORTS=exports
+
+if [ -z "${RAPPORTS_CLE:-}" ]; then
+  echo "ERREUR : RAPPORTS_CLE doit etre fournie."
+  exit 1
+fi
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SCENARIOS="$ROOT/verification/scenarios"
 REFERENCES="$ROOT/verification/references-v1.1.0"

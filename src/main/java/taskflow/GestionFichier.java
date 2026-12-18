@@ -5,17 +5,23 @@ import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.time.LocalDate;
+import java.nio.file.Path;
 import java.util.List;
 
 public class GestionFichier {
 
     private static final Logger logger = LoggerFactory.getLogger(GestionFichier.class);
 
-    private static final String FICHIER = "data/taches.txt";
+    private static final Path FICHIER = Path.of("data", "taches.txt");
 
     public static void sauvegarder(List<Tache> taches) throws IOException {
+        sauvegarder(taches, FICHIER);
+    }
 
-        File fichier = new File(FICHIER);
+    public static void sauvegarder(List<Tache> taches, Path chemin)
+            throws IOException {
+
+        File fichier = chemin.toFile();
 
         File dossier = fichier.getParentFile();
 
@@ -51,11 +57,16 @@ public class GestionFichier {
 
     public static GestionnaireTaches charger()
             throws IOException {
+        return charger(FICHIER);
+    }
+
+    public static GestionnaireTaches charger(Path chemin)
+            throws IOException {
 
         GestionnaireTaches gestionnaire =
                 new GestionnaireTaches();
 
-        File fichier = new File(FICHIER);
+        File fichier = chemin.toFile();
 
         if (!fichier.exists()) {
             return gestionnaire;

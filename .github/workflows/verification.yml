@@ -16,6 +16,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
 
+    env:
+      APP_ENV: test
+      RAPPORTS_CLE: ${{ secrets.RAPPORTS_CLE }}
+
     strategy:
       fail-fast: false
       matrix:

@@ -16,10 +16,18 @@ public class ConsoleUI {
 
     private final GestionnaireTaches gestionnaire;
     private final Scanner scanner;
+    private final Configuration configuration;
+    private final Path fichierDonnees;
+    private final Path fichierExport;
 
-    public ConsoleUI(GestionnaireTaches gestionnaire) {
+    public ConsoleUI(GestionnaireTaches gestionnaire,
+                     Configuration configuration) {
         this.gestionnaire = gestionnaire;
+        this.configuration = configuration;
         this.scanner = new Scanner(System.in);
+        this.fichierDonnees = configuration.getFichierDonnees();
+        this.fichierExport = configuration.getDossierExports()
+                .resolve("taches.xlsx");
     }
 
 
@@ -560,7 +568,8 @@ public class ConsoleUI {
         try {
 
             GestionFichier.sauvegarder(
-                    gestionnaire.getTaches()
+                    gestionnaire.getTaches(),
+                    fichierDonnees
             );
 
             logger.info(
@@ -621,7 +630,7 @@ public class ConsoleUI {
 
         System.out.println(
                 "Appuyez sur Entrée pour utiliser "
-                        + ExportExcel.FICHIER_PAR_DEFAUT + "."
+                        + fichierExport + "."
         );
 
         System.out.print(
@@ -633,7 +642,8 @@ public class ConsoleUI {
         try {
 
             fichier = ExportExcel.cheminDepuisSaisie(
-                    scanner.nextLine()
+                    scanner.nextLine(),
+                    fichierExport
             );
 
         } catch (InvalidPathException e) {
@@ -655,7 +665,8 @@ public class ConsoleUI {
 
             int nombre = ExportExcel.exporter(
                     gestionnaire.getTaches(),
-                    fichier
+                    fichier,
+                    fichierExport
             );
 
             // A1 : journalisation d'un export réussi

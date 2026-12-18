@@ -6,6 +6,14 @@ services:
     image: taskflow:1.2.0
     stdin_open: true
     tty: true
+
+    env_file:
+      - .env
+
+    environment:
+      TASKFLOW_DONNEES: /app/data/taches.txt
+      TASKFLOW_EXPORTS: /app/exports
+
     volumes:
       - taskflow-data:/app/data
       - ./exports:/app/exports

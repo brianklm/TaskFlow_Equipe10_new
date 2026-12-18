@@ -36,6 +36,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+          cache: maven
 
       - name: Verification Java
         run: java -version
@@ -53,3 +54,19 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./verification/rejouer.ps1
+
+      - name: Archiver le JAR
+        if: runner.os == 'Linux' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target/*.jar
+          if-no-files-found: error
+
+      - name: Archiver le rapport JaCoCo
+        if: runner.os == 'Linux' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: target/site/jacoco/
+          if-no-files-found: warn 

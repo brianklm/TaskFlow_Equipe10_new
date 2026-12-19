@@ -108,6 +108,34 @@ public class GestionnaireTaches {
         return taches.size();
     }
 
+    // B3 : comptages utilisés par la commande « résumé »
+
+    public int nombreAFaire() {
+        int nombre = 0;
+        for (Tache tache : taches) {
+            if (!tache.isTerminee()) {
+                nombre++;
+            }
+        }
+        return nombre;
+    }
+
+    public int nombreTerminees() {
+        return taches.size() - nombreAFaire();
+    }
+
+    // Réutilise Tache.estEnRetard (A1) : échéance avant la date
+    // de référence et statut « À faire ».
+    public int nombreEnRetard(LocalDate dateReference) {
+        int nombre = 0;
+        for (Tache tache : taches) {
+            if (tache.estEnRetard(dateReference)) {
+                nombre++;
+            }
+        }
+        return nombre;
+    }
+
     // Utilisé lors du chargement du fichier
     public void ajouterTacheChargee(Tache tache) {
 

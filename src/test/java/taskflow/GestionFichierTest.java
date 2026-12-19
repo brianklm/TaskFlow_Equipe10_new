@@ -3,6 +3,8 @@ package taskflow;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -196,6 +198,28 @@ class GestionFichierTest {
         // Arrange
         Path fichier = dossierTemporaire.resolve("invalide.txt");
         Files.writeString(fichier, "1;Test;URGENTE;;false\n");
+
+        // Act et Assert
+        assertThrows(
+            IOException.class,
+            () -> GestionFichier.charger(fichier)
+        );
+    }
+
+    @ParameterizedTest(name = "échéance \"{0}\" refusée")
+    @DisplayName("Refuser plusieurs échéances invalides au chargement")
+    @CsvSource({
+        "2026-02-30",
+        "2026-13-01",
+        "18/12/2026",
+        "demain"
+    })
+    void echeancesInvalides(String echeance) throws IOException {
+        // Arrange
+        Path fichier = dossierTemporaire.resolve("invalide.txt");
+        Files.writeString(
+            fichier, "1;Test;NORMALE;" + echeance + ";false\n"
+        );
 
         // Act et Assert
         assertThrows(

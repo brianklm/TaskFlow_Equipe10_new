@@ -48,7 +48,7 @@ jobs:
       - name: Tests Linux
         if: runner.os == 'Linux'
         shell: bash
-        run: bash verification/rejouer.sh
+        run: TASKFLOW_JAR_PREBUILT=1 bash verification/rejouer.sh
 
       - name: Tests Windows
         if: runner.os == 'Windows'
@@ -60,7 +60,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: taskflow-jar
-          path: target/taskflow-1.2.0-SNAPSHOT.jar
+          path: target/taskflow-1.2.0.jar
           if-no-files-found: error
 
       - name: Archiver le rapport JaCoCo

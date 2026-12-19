@@ -2,6 +2,6 @@ FROM eclipse-temurin:25-jre@sha256:dfc3c9a1ed9f76349636383b3d207457dbf79738a392d
 
 WORKDIR /app
 
-COPY target/taskflow-*.jar /app/taskflow.jar
+COPY target/taskflow-1.2.0-SNAPSHOT.jar /app/taskflow.jar
 
 ENTRYPOINT ["java", "-jar", "/app/taskflow.jar"]

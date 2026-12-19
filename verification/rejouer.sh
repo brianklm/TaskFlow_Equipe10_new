@@ -18,7 +18,7 @@ REFERENCES="$ROOT/verification/references-v1.1.0"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-JAR="$ROOT/target/taskflow-1.2.0-SNAPSHOT.jar"
+JAR="$ROOT/target/taskflow-1.2.0.jar"
 
 if ! command -v java >/dev/null 2>&1; then
   echo "ERREUR : Java doit etre installe et accessible dans PATH."
@@ -26,9 +26,11 @@ if ! command -v java >/dev/null 2>&1; then
 fi
 
 # Compiler et generer le JAR autonome
-if ! (cd "$ROOT" && ./mvnw -B -ntp package); then
-  echo "ECHEC : compilation Maven impossible."
-  exit 1
+if [ "${TASKFLOW_JAR_PREBUILT:-0}" != "1" ]; then
+  if ! (cd "$ROOT" && ./mvnw -B -ntp clean package); then
+    echo "ECHEC : compilation Maven impossible."
+    exit 1
+  fi
 fi
 
 if [ ! -f "$JAR" ]; then

@@ -28,11 +28,11 @@ public class ServiceRapports {
 
     /**
      * Masque la clé : les quatre premiers caractères suivis de ****.
-     * Clé absente, vide ou de moins de quatre caractères : **** seulement,
+     * Clé absente ou de quatre caractères ou moins : **** seulement,
      * pour ne jamais révéler une clé courte en entier.
      */
     public static String masquerCle(String cle) {
-        if (cle == null || cle.length() < CARACTERES_VISIBLES) {
+        if (cle == null || cle.length() <= CARACTERES_VISIBLES) {
             return MASQUE;
         }
         return cle.substring(0, CARACTERES_VISIBLES) + MASQUE;

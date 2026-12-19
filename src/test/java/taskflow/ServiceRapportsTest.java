@@ -87,7 +87,8 @@ class ServiceRapportsTest {
     @DisplayName("Masquage de la clé selon sa longueur")
     @CsvSource({
         "abcd1234, abcd****",
-        "abcd,     abcd****",
+        "abcde,    abcd****",
+        "abcd,     ****",
         "abc,      ****",
         "a,        ****",
         "'',       ****"

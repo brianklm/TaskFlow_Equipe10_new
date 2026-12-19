@@ -25,7 +25,12 @@ public class Tache {
         this.titre = titre.trim();
         this.priorite = priorite == null ? Priorite.NORMALE : priorite;
         this.echeance = echeance;
-        this.statut = statut;    // R3
+
+if (statut == null) {
+    throw new IllegalArgumentException("Le statut est obligatoire.");
+}
+
+this.statut = statut;   // R3
     }
 
     public int getId() {

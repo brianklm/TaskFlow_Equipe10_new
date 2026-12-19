@@ -168,5 +168,11 @@ class TacheTest {
         // Assert
         assertFalse(resultat);
     }
-
+@Test
+@DisplayName("Refuser un statut nul")
+void statutNul() {
+    assertThrows(IllegalArgumentException.class,
+        () -> new Tache(1, "Projet",
+            Priorite.NORMALE, null, null));
+}
 }

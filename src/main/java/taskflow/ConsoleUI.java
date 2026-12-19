@@ -114,6 +114,10 @@ public class ConsoleUI {
                     exporterExcel();
                     break;
 
+                case 8:
+                    afficherResume();
+                    break;
+
                 case 0:
                     logger.info("Fermeture de TaskFlow");
 
@@ -140,6 +144,7 @@ public class ConsoleUI {
         System.out.println("5. Gérer l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
         System.out.println("7. Exporter vers Excel");
+        System.out.println("8. Envoyer le résumé des tâches");
         System.out.println("0. Quitter");
         System.out.println();
     }
@@ -600,6 +605,24 @@ public class ConsoleUI {
     // ==============================
     // EXPORT EXCEL (C3)
     // ==============================
+
+    // ==============================
+    // RÉSUMÉ DES TÂCHES (B3)
+    // ==============================
+
+    private void afficherResume() {
+
+        ServiceRapports service = new ServiceRapports(
+                configuration.obtenir("rapports.url"),
+                configuration.obtenirSecretObligatoire("rapports.cle")
+        );
+
+        System.out.println("\nRÉSUMÉ DES TÂCHES\n");
+
+        for (String ligne : service.envoyerResume(gestionnaire, LocalDate.now())) {
+            System.out.println(ligne);
+        }
+    }
 
     private void exporterExcel() {
 

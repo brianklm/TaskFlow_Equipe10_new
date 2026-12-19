@@ -12,6 +12,7 @@ TASKFLOW — Gestion des tâches
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder les données
 7. Exporter vers Excel
+8. Envoyer le résumé des tâches
 0. Quitter
 
 Votre choix : 
@@ -41,6 +42,7 @@ TASKFLOW — Gestion des tâches
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder les données
 7. Exporter vers Excel
+8. Envoyer le résumé des tâches
 0. Quitter
 
 Votre choix : 
@@ -57,6 +59,7 @@ TASKFLOW — Gestion des tâches
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder les données
 7. Exporter vers Excel
+8. Envoyer le résumé des tâches
 0. Quitter
 
 Votre choix : 
@@ -76,6 +79,7 @@ TASKFLOW — Gestion des tâches
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder les données
 7. Exporter vers Excel
+8. Envoyer le résumé des tâches
 0. Quitter
 
 Votre choix : 
@@ -99,6 +103,7 @@ TASKFLOW — Gestion des tâches
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder les données
 7. Exporter vers Excel
+8. Envoyer le résumé des tâches
 0. Quitter
 
 Votre choix : 
@@ -115,6 +120,7 @@ TASKFLOW — Gestion des tâches
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder les données
 7. Exporter vers Excel
+8. Envoyer le résumé des tâches
 0. Quitter
 
 Votre choix : 
@@ -131,6 +137,7 @@ TASKFLOW — Gestion des tâches
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder les données
 7. Exporter vers Excel
+8. Envoyer le résumé des tâches
 0. Quitter
 
 Votre choix : 

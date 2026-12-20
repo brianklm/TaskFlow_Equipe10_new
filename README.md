@@ -2,9 +2,9 @@
 
 Application Java en console pour gérer une liste de tâches (priorité, échéance et statut), avec sauvegarde locale, journalisation et exportation au format Excel.
 
-**Cours :** INF1763 — Mini-projet 2 — Automne 2026
+**Cours :** INF1763 — Mini-projet 3 — Automne 2026
 **Équipe :** n° 10 — Université du Québec en Outaouais
-**Version :** 1.1.0
+**Version :** 1.2.0
 
 ## Équipe
 
@@ -45,6 +45,23 @@ Le statut de chaque US est suivi dans les issues GitHub. Une fonctionnalité n'e
 - Exportation des tâches au format Excel avec Apache POI.
 - Génération d'un JAR exécutable autonome avec Maven Shade.
 
+## Configuration de l'environnement
+
+Avant de lancer le JAR, configurer les variables d'environnement.
+
+Exemple de test sous macOS et Linux :
+
+    export APP_ENV=dev
+    export RAPPORTS_CLE=fictif
+
+Exemple de test sous Windows PowerShell :
+
+    $env:APP_ENV = "dev"
+    $env:RAPPORTS_CLE = "fictif"
+
+La valeur fictive est réservée aux essais locaux.
+Ne jamais enregistrer un véritable secret dans Git.
+
 ## Prérequis
 
 - JDK 25
@@ -74,7 +91,7 @@ cd TaskFlow_Equipe10_new
 ```bash
 ./mvnw -version
 ./mvnw clean package
-java -jar target/taskflow-1.1.0.jar
+java -jar target/taskflow-1.2.0.jar
 ```
 
 ### Windows (PowerShell)
@@ -82,7 +99,7 @@ java -jar target/taskflow-1.1.0.jar
 ```powershell
 .\mvnw.cmd -version
 .\mvnw.cmd clean package
-java -jar target/taskflow-1.1.0.jar
+java -jar target/taskflow-1.2.0.jar
 ```
 
 Exécuter les commandes depuis la racine du projet.
@@ -95,15 +112,15 @@ Après compilation, deux fichiers sont disponibles dans le dossier `target/` :
 
 | Fichier                                  | Description                             |
 | ---------------------------------------- | --------------------------------------- |
-| `taskflow-1.1.0.jar`          | JAR autonome contenant les dépendances |
-| `original-taskflow-1.1.0.jar` | JAR standard sans les dépendances      |
+| `taskflow-1.2.0.jar`          | JAR autonome contenant les dépendances |
+| `original-taskflow-1.2.0.jar` | JAR standard sans les dépendances      |
 
-Le fichier destiné à la distribution est `taskflow-1.1.0.jar`.
+Le fichier destiné à la distribution est `taskflow-1.2.0.jar`.
 
 Ce fichier peut être copié dans un autre répertoire et exécuté directement :
 
 ```bash
-java -jar taskflow-1.1.0.jar
+java -jar taskflow-1.2.0.jar
 ```
 
 Java 25 doit être installé sur la machine. Aucune installation de Maven ni configuration manuelle du classpath n'est nécessaire pour exécuter le JAR autonome.
@@ -122,6 +139,7 @@ TASKFLOW — Gestion des tâches
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder les données
 7. Exporter vers Excel
+8. Envoyer le résumé des tâches
 0. Quitter
 ```
 
@@ -253,14 +271,14 @@ Windows (PowerShell) :
 
 ```powershell
 .\mvnw.cmd clean package
-java -jar target/taskflow-1.1.0.jar
+java -jar target/taskflow-1.2.0.jar
 ```
 
 macOS et Linux :
 
 ```bash
 ./mvnw clean package
-java -jar target/taskflow-1.1.0.jar
+java -jar target/taskflow-1.2.0.jar
 ```
 
 Aucune configuration manuelle du classpath n'est nécessaire.
@@ -475,3 +493,38 @@ Une nouvelle validation complète doit être effectuée avant la publication de 
 - Licences et notices intégrées au JAR.
 
 Consulter les rapports de compilation, de refactoring et de vérification dans docs/.
+
+## Mini-projet 3 — Version 1.2.0
+
+- Tests automatisés avec JUnit et JaCoCo.
+- Configuration des environnements dev, test et prod.
+- Gestion des secrets par variables d'environnement.
+- Commande de résumé des tâches.
+- Dockerisation et persistance des données.
+- Intégration continue avec GitHub Actions.
+- Publication des images Docker sur GHCR.
+- Installation et retour arrière avec conservation des données.
+
+### Documentation finale
+
+[Rapport du mini-projet 3](docs/Cahier%20de%20charge.docx)
+
+### Image Docker
+
+    ghcr.io/brianklm/taskflow:1.2.0
+
+### Exécution des tests
+
+    ./mvnw -B clean verify
+
+### Rapport de couverture JaCoCo
+
+    target/site/jacoco/index.html
+
+### Installation avec Docker Compose
+
+Configurer le fichier .env en utilisant .env.example.
+Renseigner localement le secret RAPPORTS_CLE.
+
+    docker compose -f compose.ghcr.yaml pull
+    docker compose -f compose.ghcr.yaml run --rm taskflow
